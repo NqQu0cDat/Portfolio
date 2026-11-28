@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!-- Chỉnh sửa nội dung trong sections/ và khung trang trong index.template.html. Chạy node scripts/build-index.js để cập nhật bản ghép. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nguyễn Quốc Đạt – Data Analyst</title>
+<meta name="description" content="Portfolio Nguyễn Quốc Đạt với kinh nghiệm Business Analyst, kỹ năng phân tích dữ liệu và dự án dự báo doanh thu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Nguyễn Quốc Đạt – Data Analyst">
+<meta property="og:description" content="Kinh nghiệm Business Analyst, kỹ năng phân tích dữ liệu và dự án dự báo doanh thu.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nguyễn Quốc Đạt – Data Analyst">
+<meta name="twitter:description" content="Portfolio phân tích dữ liệu và nghiệp vụ của Nguyễn Quốc Đạt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- PORTFOLIO_UPDATE: SEO. Điền URL tuyệt đối sau khi có tên miền và ảnh chia sẻ.
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/social-preview.webp">
+<meta name="twitter:image" content="https://example.com/assets/social-preview.webp">
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nguyễn Quốc Đạt",
+  "jobTitle": "Data Analyst",
+  "sameAs": ["https://www.linkedin.com/in/nqdat-da/"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="page-loader" role="region" aria-label="Đang mở portfolio" hidden>
+    <div class="page-loader-panel">
+      <div class="page-loader-heading">
+        <div class="page-loader-title">
+          <span class="brand-mark" aria-hidden="true">NQD</span>
+          <p>Đang mở portfolio</p>
+        </div>
+        <span id="page-loader-percent" class="page-loader-percent" aria-hidden="true">0%</span>
+      </div>
+      <div class="page-loader-journey" aria-hidden="true">
+        <div class="page-loader-icons">
+          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14M6 8l3 1M6 12l3 1m6-4 3-1m-3 5 3-1"/>
+          </svg>
+          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
+            <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+            <path d="M12 16.5v4m-4 0h8m-8-8v-2m4 2V7m4 5.5V9"/>
+          </svg>
+        </div>
+        <div class="page-loader-track">
+          <div class="page-loader-fill"></div>
+          <div class="page-loader-computer">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <rect x="5" y="4" width="14" height="11" rx="1.5"/>
+              <path d="M5 15l-2.5 4h19L19 15m-9 2h4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="page-loader-labels"><span>Dataset</span><span>Dashboard</span></div>
+      </div>
+      <button class="page-loader-skip" id="page-loader-skip" type="button">Bỏ qua</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const loader = document.getElementById('page-loader');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (reducedMotion.matches || navigation?.type === 'back_forward') return;
+
+      const skip = document.getElementById('page-loader-skip');
+      const percent = document.getElementById('page-loader-percent');
+      const listeners = new AbortController();
+      const { signal } = listeners;
+      const approachDuration = 650;
+      const waitLimit = 1400;
+      const finishDuration = 220;
+      const fadeDuration = 160;
+      let frame;
+      let fadeTimer;
+      let finishingAt;
+
+      function dismiss() {
+        const restoreFocus = document.activeElement === skip;
+        loader.hidden = true;
+        cancelAnimationFrame(frame);
+        clearTimeout(fadeTimer);
+        clearTimeout(safetyTimer);
+        listeners.abort();
+        if (restoreFocus) document.getElementById('top')?.focus({ preventScroll: true });
+      }
+
+      function render(now) {
+        const elapsed = Math.max(0, now - startedAt);
+        if (finishingAt === undefined && elapsed >= approachDuration
+            && (document.readyState === 'complete' || elapsed >= waitLimit)) {
+          finishingAt = now;
+        }
+        const value = finishingAt === undefined
+          ? Math.min(85, Math.floor(elapsed / approachDuration * 85))
+          : Math.min(100, 85 + Math.floor((now - finishingAt) / finishDuration * 15));
+        const label = `${value}%`;
+        loader.style.setProperty('--load-progress', label);
+        percent.textContent = label;
+        if (value === 100) {
+          loader.classList.add('is-dismissing');
+          fadeTimer = window.setTimeout(dismiss, fadeDuration);
+          return;
+        }
+        frame = requestAnimationFrame(render);
+      }
+
+      skip.addEventListener('click', dismiss, { signal });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') dismiss();
+      }, { signal });
+      document.addEventListener('focusin', (event) => {
+        if (!loader.contains(event.target)) dismiss();
+      }, { signal });
+      reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) dismiss();
+      }, { signal });
+      window.addEventListener('pagehide', dismiss, { signal });
+
+      const safetyTimer = window.setTimeout(dismiss, waitLimit + finishDuration + fadeDuration + 100);
+      const startedAt = performance.now();
+      loader.hidden = false;
+      frame = requestAnimationFrame(render);
+    })();
+  </script>
+  <a class="skip-link" href="#top">Đến nội dung chính</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-shell">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="#top" aria-label="Về đầu trang">
+        <span class="brand-mark">NQD</span>
+        <span>Nguyễn Quốc Đạt</span>
+      </a>
+      <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="primary-menu" aria-label="Mở menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#profile" aria-current="location">Hồ sơ</a>
+        <a href="#about">Về tôi</a>
+        <a href="#experience">Hành trình</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#projects">Dự án</a>
+        <a class="nav-contact" href="#contact">Liên hệ</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap" id="top" tabindex="-1">
+    <!-- HERO -->
+    <header class="hero" id="profile">
+      <div class="hero-copy">
+        <span class="eyebrow">Portfolio / Data & Product</span>
+        <h1>Nguyễn Quốc <span class="gradient-name">Đạt</span></h1>
+        <div class="typing-line"><span class="sr-only">Data Analyst · Business Analyst · Data Operations · Master Data</span><span id="typing-role" aria-hidden="true">Data Analyst</span><span class="typing-cursor" aria-hidden="true"></span></div>
+        <p class="intro">Tôi dùng SQL và Python để phân tích dữ liệu vận hành, xây dựng dashboard và chuyển nhu cầu nghiệp vụ thành yêu cầu rõ ràng cho đội phát triển.</p>
+        <p class="status"><i></i>Open to Data Analyst · BA · Data Operation · Master Data</p>
+        <div class="links">
+          <a class="btn primary" href="#contact">Liên hệ ngay</a>
+          <a class="btn" href="%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf" download>Tải CV (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/nqdat-da/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <aside class="terminal-card" aria-label="Profile terminal">
+          <div class="terminal-bar">
+            <span class="window-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            <span>portfolio.profile</span>
+          </div>
+          <div class="terminal-code"><span class="code-comment">// data-driven mindset</span><br><span class="code-blue">const</span> profile = {<br>&nbsp;&nbsp;name: <span class="code-green">"Nguyễn Quốc Đạt"</span>,<br>&nbsp;&nbsp;focus: [<span class="code-green">"Data"</span>, <span class="code-green">"BA"</span>, <span class="code-green">"System"</span>],<br>&nbsp;&nbsp;goal: <span class="code-green">"Turn data into decisions"</span><br>};<span class="code-scan"></span></div>
+          <div class="commit-chart" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </aside>
+        <div class="floating-metric metric-live">
+          <span class="live-dot"></span>
+          <strong>Open</strong>
+          <span>To opportunities</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">ABOUT</span>
+          <h2>Về tôi</h2>
+        </div>
+        <span class="section-kicker">Analyst · Builder · Communicator</span>
+      </div>
+      <div class="about-grid">
+        <figure class="portrait-card">
+          <!-- PORTFOLIO_UPDATE: PORTRAIT. Thay div bên dưới bằng <img class="portrait-image" src="assets/portrait.webp" alt="Chân dung Nguyễn Quốc Đạt">. -->
+          <div class="portrait-placeholder" aria-hidden="true">
+            <span>NQD</span>
+          </div>
+          <figcaption>
+            <span>Nguyễn Quốc Đạt</span>
+            <small>Ho Chi Minh City, Vietnam</small>
+          </figcaption>
+        </figure>
+        <div class="about-content">
+          <p class="about-lead">Tôi học Công nghệ Thông tin, chuyên ngành Hệ thống Thông tin tại HUFLIT, và tập trung vào <strong>phân tích dữ liệu và nghiệp vụ</strong>.</p>
+          <p>Tại SePay và Nasani, tôi phân tích quy trình, làm rõ yêu cầu và phối hợp với đội phát triển để kiểm thử chức năng. Với các dự án dữ liệu, tôi tập trung vào làm sạch dữ liệu, xây dựng chỉ số và trình bày kết quả bằng dashboard.</p>
+          <div class="strength-grid">
+            <article>
+              <svg class="strength-icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m15.5 15.5 4.5 4.5"/>
+              </svg>
+              <h3 lang="en">Data Analysis</h3>
+              <p>Dùng SQL và Python để tìm xu hướng, đối chiếu số liệu và giải thích biến động.</p>
+            </article>
+
+            <article>
+              <svg class="strength-icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 4v16h18M7 16v-4m5 4V7m5 9v-6"/>
+              </svg>
+              <h3 lang="en">Data Visualization</h3>
+              <p>Chọn biểu đồ và xây dựng dashboard để người xem dễ theo dõi chỉ số.</p>
+            </article>
+
+            <article>
+              <svg class="strength-icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 17v-1.1c0-.8-.4-1.5-1-2.1a6 6 0 1 1 8 0c-.6.6-1 1.3-1 2.1V17H9Zm1 4h4m-2-4v-5m-2-1 2 1 2-1"/>
+              </svg>
+              <h3 lang="en">Product Thinking</h3>
+              <p>Tìm hiểu nhu cầu người dùng và chuyển chúng thành yêu cầu sản phẩm, luồng sử dụng rõ ràng.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="tech-marquee" aria-label="Công nghệ và công cụ">
+        <div class="marquee-track">
+          <span>Python</span>
+          <span>SQL</span>
+          <span>MySQL</span>
+          <span>Oracle</span>
+          <span>Power BI</span>
+          <span>Excel</span>
+          <span>Pandas</span>
+          <span>Scikit-learn</span>
+          <span>Figma</span>
+          <span>GitHub</span>
+          <span>VS Code</span>
+          <span>Streamlit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / JOURNEY</span>
+          <h2>Hành trình</h2>
+        </div>
+        <span class="section-kicker">Công việc và học vấn</span>
+      </div>
+      <ol class="timeline" role="list">
+        <li>
+          <div class="timeline-date"><time datetime="2026-09">09/2026</time></div>
+          <div class="timeline-entry">
+            <h3 lang="en">Graduation</h3>
+            <p class="company" lang="en">Ho Chi Minh City University of Foreign Languages and Information Technology (HUFLIT)</p>
+            <p class="timeline-description">Tốt nghiệp ngành Công nghệ Thông tin, chuyên ngành Hệ thống Thông tin, GPA 3,0/4,0.</p>
+          </div>
+        </li>
+
+        <li>
+          <div class="timeline-date"><time datetime="2026-01">01/2026</time> – <time datetime="2026-03">03/2026</time></div>
+          <div class="timeline-entry">
+            <h3 lang="en">IT System Administrator</h3>
+            <p class="company" lang="en">Quick Vietnam Co., Ltd.</p>
+            <p class="timeline-description">Tham gia xây dựng và vận hành hệ thống tuyển dụng, quản lý thông tin vị trí và ứng viên. Viết unit test cho quy trình tuyển dụng.</p>
+          </div>
+        </li>
+
+        <li>
+          <div class="timeline-date"><time datetime="2025-08">08/2025</time> – <time datetime="2026-01">01/2026</time></div>
+          <div class="timeline-entry">
+            <h3 lang="en">Business Analyst Intern</h3>
+            <p class="company" lang="en">SePay Joint Stock Company</p>
+            <p class="timeline-description">Phân tích yêu cầu hóa đơn điện tử, thiết kế luồng người dùng và dựng wireframe. Dùng SQL để hỗ trợ tra soát và tham gia kiểm thử chức năng.</p>
+          </div>
+        </li>
+
+        <li>
+          <div class="timeline-date"><time datetime="2025-01">01/2025</time> – <time datetime="2025-08">08/2025</time></div>
+          <div class="timeline-entry">
+            <h3 lang="en">IT Business Analyst</h3>
+            <p class="company" lang="en">Nasani Software Technology Company Limited</p>
+            <p class="timeline-description">Trao đổi trực tiếp với khách hàng, soạn BRD/SRS, thiết kế mockup và tham gia đào tạo về quy trình, sản phẩm. Thiết lập Facebook Ads, Google Ads và triển khai SEO cho sản phẩm khách hàng.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 / TOOLKIT</span>
+          <h2>Kỹ năng</h2>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3 lang="en">Data Cleaning</h3>
+          <ul>
+            <li><strong>Python / Pandas</strong><span>Làm sạch và chuẩn hóa dữ liệu chiến dịch từ nhiều nguồn.</span></li>
+            <li><strong>SQL</strong><span>Kiểm tra tính nhất quán của dữ liệu trước khi phân tích.</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3 lang="en">Data Visualization</h3>
+          <ul>
+            <li><strong>Power BI / Excel</strong><span>Trực quan hóa xu hướng và so sánh KPI trong báo cáo.</span></li>
+            <li><strong>Streamlit</strong><span>Xây dựng dashboard tương tác cho dữ liệu chiến dịch.</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3 lang="en">Model Training</h3>
+          <ul>
+            <li><strong>Scikit-learn / Random Forest</strong><span>Chia dữ liệu theo thời gian và huấn luyện mô hình dự báo doanh thu.</span></li>
+            <li><strong>R² / MAPE</strong><span>Đánh giá kết quả dự báo trên tập kiểm thử.</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3 lang="en">Data Analysis</h3>
+          <ul>
+            <li><strong>SQL / MySQL</strong><span>Truy vấn và tổng hợp dữ liệu theo câu hỏi nghiệp vụ.</span></li>
+            <li><strong>Python / Pandas</strong><span>Phân tích xu hướng và so sánh hiệu quả giữa các nhóm kênh.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">04 / DATA VIEW</span>
+          <h2>Tổng quan</h2>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <!-- PORTFOLIO_UPDATE: DASHBOARD KPIS. Các thẻ có nhãn minh họa dùng số liệu mẫu. -->
+        <article class="kpi-card">
+          <span>Điểm trung bình tại HUFLIT</span>
+          <strong>3,0<span class="kpi-unit">/4,0</span></strong>
+        </article>
+
+        <article class="kpi-card">
+          <span>Dự án đã hoàn thành</span>
+          <strong>4</strong>
+          <small>Số liệu minh họa</small>
+        </article>
+
+        <article class="kpi-card">
+          <span>Lượt xem portfolio</span>
+          <strong>92</strong>
+          <p class="kpi-change"><span class="kpi-up">+15%</span> so với tháng trước</p>
+          <small>Số liệu minh họa</small>
+        </article>
+
+        <article class="kpi-card">
+          <span>Giờ làm việc</span>
+          <strong>50 <abbr class="kpi-unit" title="giờ mỗi tuần">h/w</abbr></strong>
+          <p class="kpi-change"><span class="kpi-down">−11%</span> so với tháng trước</p>
+          <small>Số liệu minh họa</small>
+        </article>
+
+        <article class="chart-card chart-area">
+          <div class="chart-head">
+            <div>
+              <h3>Dòng thời gian</h3>
+              <p id="timeline-summary" role="status"></p>
+            </div>
+            <label class="year-filter" for="timeline-year" hidden>
+              <span>Năm</span>
+              <select id="timeline-year" aria-controls="cv-chart cv-milestones">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+            </label>
+          </div>
+          <div id="cv-chart" class="cv-chart" aria-hidden="true" hidden></div>
+          <details class="milestone-details">
+            <summary>Xem danh sách mốc</summary>
+            <!-- PORTFOLIO_UPDATE: DASHBOARD DATES. Thêm mỗi mốc bằng time datetime="YYYY-MM". Biểu đồ đếm mốc theo tháng của năm đang chọn. -->
+            <ul id="cv-milestones">
+              <li><time datetime="2022-08">08/2022</time> · Bắt đầu chương trình tại HUFLIT</li>
+              <li><time datetime="2025-01">01/2025</time> · Bắt đầu làm việc tại Nasani</li>
+              <li><time datetime="2025-08">08/2025</time> · Kết thúc công việc tại Nasani</li>
+              <li><time datetime="2025-08">08/2025</time> · Bắt đầu thực tập tại SePay</li>
+              <li><time datetime="2026-01">01/2026</time> · Kết thúc thực tập tại SePay</li>
+              <li><time datetime="2026-01">01/2026</time> · Bắt đầu làm việc tại Quick VN</li>
+              <li><time datetime="2026-03">03/2026</time> · Kết thúc công việc tại Quick VN</li>
+              <li><time datetime="2026-03">03/2026</time> · Top 15 tại LotusHacks</li>
+              <li><time datetime="2026-05">05/2026</time> · Bắt đầu dự án phân tích chiến dịch marketing</li>
+              <li><time datetime="2026-08">08/2026</time> · Kết thúc dự án phân tích chiến dịch marketing</li>
+              <li><time datetime="2026-09">09/2026</time> · Tốt nghiệp HUFLIT</li>
+            </ul>
+          </details>
+          <script>
+            (() => {
+              const timeline = document.currentScript.closest('.chart-area');
+              const yearFilter = timeline.querySelector('.year-filter');
+              const yearSelect = timeline.querySelector('#timeline-year');
+              const cvChart = timeline.querySelector('#cv-chart');
+              const timelineSummary = timeline.querySelector('#timeline-summary');
+
+              const milestones = [...timeline.querySelectorAll('#cv-milestones li')].map((item) => {
+                const [year, month] = item.querySelector('time').dateTime.split('-').map(Number);
+                return { item, year, month };
+              });
+
+              function renderTimeline() {
+                const year = Number(yearSelect.value);
+                const counts = Array(12).fill(0);
+
+                for (const milestone of milestones) {
+                  const isSelectedYear = milestone.year === year;
+                  milestone.item.hidden = !isSelectedYear;
+                  if (isSelectedYear) counts[milestone.month - 1] += 1;
+                }
+
+                const total = counts.reduce((sum, count) => sum + count, 0);
+                const tallest = Math.max(1, ...counts);
+                const columns = counts.map((count, index) => {
+                  const month = String(index + 1).padStart(2, '0');
+                  const column = document.createElement('div');
+                  column.className = 'cv-chart-column';
+                  column.title = `${month}/${year} · ${count} mốc`;
+                  const bar = document.createElement('span');
+                  bar.className = 'cv-chart-bar';
+                  bar.style.setProperty('--height', `${count / tallest * 100}%`);
+                  const monthLabel = document.createElement('span');
+                  monthLabel.className = 'cv-chart-month';
+                  monthLabel.textContent = month;
+                  column.append(bar, monthLabel);
+                  return column;
+                });
+
+                cvChart.replaceChildren(...columns);
+                timelineSummary.textContent = `Năm ${year} · ${total} mốc`;
+                timeline.dispatchEvent(new Event('timelinechange', { bubbles: true }));
+              }
+
+              const currentYear = String(new Date().getFullYear());
+              const hasCurrentYear = [...yearSelect.options].some((option) => option.value === currentYear);
+              yearSelect.value = hasCurrentYear ? currentYear : yearSelect.options[0].value;
+              yearSelect.addEventListener('change', renderTimeline);
+              renderTimeline();
+              yearFilter.hidden = false;
+              cvChart.hidden = false;
+            })();
+          </script>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">05 / WORK</span>
+          <h2>Dự án</h2>
+        </div>
+        <div class="project-filters" role="group" aria-label="Lọc dự án" hidden>
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">Tất cả</button>
+          <button type="button" data-filter="web" aria-pressed="false" aria-controls="project-list">Web</button>
+          <button type="button" data-filter="data" aria-pressed="false" aria-controls="project-list">Dữ liệu</button>
+          <button type="button" data-filter="business" aria-pressed="false" aria-controls="project-list">Business</button>
+          <button type="button" data-filter="mobile" aria-pressed="false" aria-controls="project-list">Mobile</button>
+        </div>
+      </div>
+      <p class="sr-only" id="project-status" role="status"></p>
+      <!-- PORTFOLIO_UPDATE: PROJECT CONTENT. Khi có tài liệu hoặc demo được phép chia sẻ, cập nhật mô tả, chỉ số và liên kết trong .project-body của card đó. -->
+      <div class="project-grid" id="project-list">
+        <article class="project-card" data-category="data">
+          <!-- PORTFOLIO_UPDATE: PROJECT_MARKETING. Thay nội dung .project-preview bằng <img src="assets/project-marketing.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview" aria-hidden="true">
+            <span>DATA PROJECT</span>
+            <div class="mock-bars">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Dữ liệu · Dự án cá nhân</span>
+            <h3>Marketing Campaign Analysis & Revenue Prediction</h3>
+            <p>Phân tích 166.665 bản ghi chiến dịch, chuẩn hóa 156 kênh thành 41 nhóm và dự báo doanh thu bằng Random Forest.</p>
+            <div class="project-metrics">
+              <strong>R² 0,759</strong>
+              <strong>MAPE 35,55%</strong>
+            </div>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>Streamlit</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="business">
+          <!-- PORTFOLIO_UPDATE: PROJECT_SEPAY. Thay nội dung .project-preview bằng <img src="assets/project-sepay.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview magenta" aria-hidden="true">
+            <div class="mock-window"></div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Nghiệp vụ · Tình huống</span>
+            <h3>Payment & E-invoice Requirements</h3>
+            <p>Tình huống SePay tập trung vào phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán.</p>
+            <div class="project-metrics">
+              <strong>BRD</strong>
+              <strong>SRS</strong>
+            </div>
+            <div class="project-tags">
+              <span>Webhook</span>
+              <span>SQL</span>
+              <span>Wireframe</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <!-- PORTFOLIO_UPDATE: PROJECT_PORTFOLIO. Thay nội dung .project-preview bằng <img src="assets/project-portfolio.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview lime" aria-hidden="true">
+            <div class="mock-window"></div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Web · Portfolio</span>
+            <h3>Personal Analytics Portfolio</h3>
+            <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và dashboard tương tác.</p>
+            <div class="project-metrics">
+              <strong>HTML</strong>
+              <strong>CSS</strong>
+            </div>
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>UI</span>
+              <span>Data</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <!-- PORTFOLIO_UPDATE: PROJECT_MASTER_DATA. Thay nội dung .project-preview bằng <img src="assets/project-master-data.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview blue" aria-hidden="true">
+            <div class="mock-bars">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Dữ liệu · Ý tưởng</span>
+            <h3>Master Data Quality Dashboard</h3>
+            <p>Đề xuất theo dõi chất lượng dữ liệu ứng viên trên dashboard tuyển dụng.</p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>SQL</span>
+              <span>Excel</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="mobile">
+          <!-- PORTFOLIO_UPDATE: PROJECT_MOBILE_FLOW. Thay nội dung .project-preview bằng <img src="assets/project-mobile-flow.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview violet" aria-hidden="true">
+            <div class="mock-phone"></div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Mobile · Ý tưởng</span>
+            <h3>Customer Request Mobile Flow</h3>
+            <p>Đề xuất luồng trên điện thoại để tiếp nhận và theo dõi yêu cầu khách hàng.</p>
+            <div class="project-tags">
+              <span>Figma</span>
+              <span>UX</span>
+              <span>Flow</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <!-- PORTFOLIO_UPDATE: PROJECT_REPORTING. Thay nội dung .project-preview bằng <img src="assets/project-reporting.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+          <div class="project-preview orange" aria-hidden="true">
+            <div class="mock-window"></div>
+          </div>
+          <div class="project-body">
+            <span class="project-kind">Web · Ý tưởng</span>
+            <h3>Business Reporting Interface</h3>
+            <p>Đề xuất giao diện báo cáo KPI giúp các bên liên quan theo dõi chỉ số và xu hướng kinh doanh.</p>
+            <div class="project-tags">
+              <span>Power BI</span>
+              <span>Excel</span>
+              <span>CSS</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">07 / CONTACT</span>
+          <h2>Kết nối</h2>
+        </div>
+        <span class="section-kicker">NQQ1040 / 0934 074 125</span>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Available for opportunities</span>
+          <h3>Bạn đang tìm Data Analyst hoặc Business Analyst?</h3>
+          <p>Gửi thông tin dự án hoặc cơ hội phù hợp. Mình sẽ phản hồi qua email đã cung cấp.</p>
+          <a class="mail-link" id="contact-email" href="mailto:nqqu0cdat204@gmail.com">nqqu0cdat204@gmail.com</a>
+        </div>
+        <form class="contact-form" id="contact-form" hidden>
+          <p id="contact-form-help">Soạn nháp trong ứng dụng email của bạn, sau đó bấm gửi trong ứng dụng.</p>
+          <div class="form-row">
+            <label>
+              Họ và tên
+              <input type="text" name="from_name" autocomplete="name" required maxlength="80" placeholder="Nguyễn Văn A">
+            </label>
+            <label>
+              Email
+              <input type="email" name="from_email" autocomplete="email" required maxlength="120" placeholder="name@company.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Công ty
+              <input type="text" name="company" autocomplete="organization" maxlength="100" placeholder="Tên công ty">
+            </label>
+            <label>
+              Loại cơ hội
+              <select name="opportunity">
+                <option value="">Chưa xác định</option>
+                <option>Thử việc / Intern</option>
+                <option>Full-time</option>
+                <option>Contract / Freelance</option>
+                <option>Project consulting</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Nội dung
+            <textarea name="message" required maxlength="500" rows="6" placeholder="Mô tả nhu cầu hoặc cơ hội..."></textarea>
+            <span class="char-count"><b id="char-count">0</b>/500</span>
+          </label>
+          <button class="btn primary submit-btn" type="submit" aria-describedby="contact-form-help">Soạn email</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Nguyễn Quốc Đạt</span>
+      <a href="#top">Về đầu trang</a>
+    </div>
+  </footer>
+  <script src="script.js?v=2" defer></script>
+</body>
+</html>

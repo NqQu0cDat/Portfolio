@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- Chỉnh sửa nội dung trong sections/ và khung trang trong index.template.html. Chạy node scripts/build-index.js để cập nhật bản ghép. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nguyễn Quốc Đạt – Data Analyst</title>
+<meta name="description" content="Portfolio Nguyễn Quốc Đạt với kinh nghiệm Business Analyst, kỹ năng phân tích dữ liệu và dự án dự báo doanh thu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Nguyễn Quốc Đạt – Data Analyst">
+<meta property="og:description" content="Kinh nghiệm Business Analyst, kỹ năng phân tích dữ liệu và dự án dự báo doanh thu.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nguyễn Quốc Đạt – Data Analyst">
+<meta name="twitter:description" content="Portfolio phân tích dữ liệu và nghiệp vụ của Nguyễn Quốc Đạt.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- PORTFOLIO_UPDATE: SEO. Điền URL tuyệt đối sau khi có tên miền và ảnh chia sẻ.
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/social-preview.webp">
+<meta name="twitter:image" content="https://example.com/assets/social-preview.webp">
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nguyễn Quốc Đạt",
+  "jobTitle": "Data Analyst",
+  "sameAs": ["https://www.linkedin.com/in/nqdat-da/"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="page-loader" role="region" aria-label="Đang mở portfolio" hidden>
+    <div class="page-loader-panel">
+      <div class="page-loader-heading">
+        <div class="page-loader-title">
+          <span class="brand-mark" aria-hidden="true">NQD</span>
+          <p>Đang mở portfolio</p>
+        </div>
+        <span id="page-loader-percent" class="page-loader-percent" aria-hidden="true">0%</span>
+      </div>
+      <div class="page-loader-journey" aria-hidden="true">
+        <div class="page-loader-icons">
+          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14M6 8l3 1M6 12l3 1m6-4 3-1m-3 5 3-1"/>
+          </svg>
+          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
+            <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+            <path d="M12 16.5v4m-4 0h8m-8-8v-2m4 2V7m4 5.5V9"/>
+          </svg>
+        </div>
+        <div class="page-loader-track">
+          <div class="page-loader-fill"></div>
+          <div class="page-loader-computer">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <rect x="5" y="4" width="14" height="11" rx="1.5"/>
+              <path d="M5 15l-2.5 4h19L19 15m-9 2h4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="page-loader-labels"><span>Dataset</span><span>Dashboard</span></div>
+      </div>
+      <button class="page-loader-skip" id="page-loader-skip" type="button">Bỏ qua</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const loader = document.getElementById('page-loader');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (reducedMotion.matches || navigation?.type === 'back_forward') return;
+
+      const skip = document.getElementById('page-loader-skip');
+      const percent = document.getElementById('page-loader-percent');
+      const listeners = new AbortController();
+      const { signal } = listeners;
+      const approachDuration = 650;
+      const waitLimit = 1400;
+      const finishDuration = 220;
+      const fadeDuration = 160;
+      let frame;
+      let fadeTimer;
+      let finishingAt;
+
+      function dismiss() {
+        const restoreFocus = document.activeElement === skip;
+        loader.hidden = true;
+        cancelAnimationFrame(frame);
+        clearTimeout(fadeTimer);
+        clearTimeout(safetyTimer);
+        listeners.abort();
+        if (restoreFocus) document.getElementById('top')?.focus({ preventScroll: true });
+      }
+
+      function render(now) {
+        const elapsed = Math.max(0, now - startedAt);
+        if (finishingAt === undefined && elapsed >= approachDuration
+            && (document.readyState === 'complete' || elapsed >= waitLimit)) {
+          finishingAt = now;
+        }
+        const value = finishingAt === undefined
+          ? Math.min(85, Math.floor(elapsed / approachDuration * 85))
+          : Math.min(100, 85 + Math.floor((now - finishingAt) / finishDuration * 15));
+        const label = `${value}%`;
+        loader.style.setProperty('--load-progress', label);
+        percent.textContent = label;
+        if (value === 100) {
+          loader.classList.add('is-dismissing');
+          fadeTimer = window.setTimeout(dismiss, fadeDuration);
+          return;
+        }
+        frame = requestAnimationFrame(render);
+      }
+
+      skip.addEventListener('click', dismiss, { signal });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') dismiss();
+      }, { signal });
+      document.addEventListener('focusin', (event) => {
+        if (!loader.contains(event.target)) dismiss();
+      }, { signal });
+      reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) dismiss();
+      }, { signal });
+      window.addEventListener('pagehide', dismiss, { signal });
+
+      const safetyTimer = window.setTimeout(dismiss, waitLimit + finishDuration + fadeDuration + 100);
+      const startedAt = performance.now();
+      loader.hidden = false;
+      frame = requestAnimationFrame(render);
+    })();
+  </script>
+  <a class="skip-link" href="#top">Đến nội dung chính</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-shell">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="#top" aria-label="Về đầu trang">
+        <span class="brand-mark">NQD</span>
+        <span>Nguyễn Quốc Đạt</span>
+      </a>
+      <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="primary-menu" aria-label="Mở menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#profile" aria-current="location">Hồ sơ</a>
+        <a href="#about">Về tôi</a>
+        <a href="#experience">Hành trình</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#projects">Dự án</a>
+        <a class="nav-contact" href="#contact">Liên hệ</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap" id="top" tabindex="-1">
+    <!-- SECTIONS -->
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Nguyễn Quốc Đạt</span>
+      <a href="#top">Về đầu trang</a>
+    </div>
+  </footer>
+  <script src="script.js?v=2" defer></script>
+</body>
+</html>

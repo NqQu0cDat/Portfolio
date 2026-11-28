@@ -1,0 +1,146 @@
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="section-index">05 / WORK</span>
+      <h2>Dự án</h2>
+    </div>
+    <div class="project-filters" role="group" aria-label="Lọc dự án" hidden>
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">Tất cả</button>
+      <button type="button" data-filter="web" aria-pressed="false" aria-controls="project-list">Web</button>
+      <button type="button" data-filter="data" aria-pressed="false" aria-controls="project-list">Dữ liệu</button>
+      <button type="button" data-filter="business" aria-pressed="false" aria-controls="project-list">Business</button>
+      <button type="button" data-filter="mobile" aria-pressed="false" aria-controls="project-list">Mobile</button>
+    </div>
+  </div>
+  <p class="sr-only" id="project-status" role="status"></p>
+  <!-- PORTFOLIO_UPDATE: PROJECT CONTENT. Khi có tài liệu hoặc demo được phép chia sẻ, cập nhật mô tả, chỉ số và liên kết trong .project-body của card đó. -->
+  <div class="project-grid" id="project-list">
+    <article class="project-card" data-category="data">
+      <!-- PORTFOLIO_UPDATE: PROJECT_MARKETING. Thay nội dung .project-preview bằng <img src="assets/project-marketing.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview" aria-hidden="true">
+        <span>DATA PROJECT</span>
+        <div class="mock-bars">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Dữ liệu · Dự án cá nhân</span>
+        <h3>Marketing Campaign Analysis & Revenue Prediction</h3>
+        <p>Phân tích 166.665 bản ghi chiến dịch, chuẩn hóa 156 kênh thành 41 nhóm và dự báo doanh thu bằng Random Forest.</p>
+        <div class="project-metrics">
+          <strong>R² 0,759</strong>
+          <strong>MAPE 35,55%</strong>
+        </div>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Scikit-learn</span>
+          <span>Streamlit</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="business">
+      <!-- PORTFOLIO_UPDATE: PROJECT_SEPAY. Thay nội dung .project-preview bằng <img src="assets/project-sepay.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview magenta" aria-hidden="true">
+        <div class="mock-window"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Nghiệp vụ · Tình huống</span>
+        <h3>Payment & E-invoice Requirements</h3>
+        <p>Tình huống SePay tập trung vào phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán.</p>
+        <div class="project-metrics">
+          <strong>BRD</strong>
+          <strong>SRS</strong>
+        </div>
+        <div class="project-tags">
+          <span>Webhook</span>
+          <span>SQL</span>
+          <span>Wireframe</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="web">
+      <!-- PORTFOLIO_UPDATE: PROJECT_PORTFOLIO. Thay nội dung .project-preview bằng <img src="assets/project-portfolio.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview lime" aria-hidden="true">
+        <div class="mock-window"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Web · Portfolio</span>
+        <h3>Personal Analytics Portfolio</h3>
+        <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và dashboard tương tác.</p>
+        <div class="project-metrics">
+          <strong>HTML</strong>
+          <strong>CSS</strong>
+        </div>
+        <div class="project-tags">
+          <span>JavaScript</span>
+          <span>UI</span>
+          <span>Data</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="data">
+      <!-- PORTFOLIO_UPDATE: PROJECT_MASTER_DATA. Thay nội dung .project-preview bằng <img src="assets/project-master-data.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview blue" aria-hidden="true">
+        <div class="mock-bars">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Dữ liệu · Ý tưởng</span>
+        <h3>Master Data Quality Dashboard</h3>
+        <p>Đề xuất theo dõi chất lượng dữ liệu ứng viên trên dashboard tuyển dụng.</p>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>SQL</span>
+          <span>Excel</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="mobile">
+      <!-- PORTFOLIO_UPDATE: PROJECT_MOBILE_FLOW. Thay nội dung .project-preview bằng <img src="assets/project-mobile-flow.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview violet" aria-hidden="true">
+        <div class="mock-phone"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Mobile · Ý tưởng</span>
+        <h3>Customer Request Mobile Flow</h3>
+        <p>Đề xuất luồng trên điện thoại để tiếp nhận và theo dõi yêu cầu khách hàng.</p>
+        <div class="project-tags">
+          <span>Figma</span>
+          <span>UX</span>
+          <span>Flow</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="web">
+      <!-- PORTFOLIO_UPDATE: PROJECT_REPORTING. Thay nội dung .project-preview bằng <img src="assets/project-reporting.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview orange" aria-hidden="true">
+        <div class="mock-window"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Web · Ý tưởng</span>
+        <h3>Business Reporting Interface</h3>
+        <p>Đề xuất giao diện báo cáo KPI giúp các bên liên quan theo dõi chỉ số và xu hướng kinh doanh.</p>
+        <div class="project-tags">
+          <span>Power BI</span>
+          <span>Excel</span>
+          <span>CSS</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

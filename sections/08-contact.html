@@ -1,0 +1,54 @@
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="section-index">07 / CONTACT</span>
+      <h2>Kết nối</h2>
+    </div>
+    <span class="section-kicker">NQQ1040 / 0934 074 125</span>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">Available for opportunities</span>
+      <h3>Bạn đang tìm Data Analyst hoặc Business Analyst?</h3>
+      <p>Gửi thông tin dự án hoặc cơ hội phù hợp. Mình sẽ phản hồi qua email đã cung cấp.</p>
+      <a class="mail-link" id="contact-email" href="mailto:nqqu0cdat204@gmail.com">nqqu0cdat204@gmail.com</a>
+    </div>
+    <form class="contact-form" id="contact-form" hidden>
+      <p id="contact-form-help">Soạn nháp trong ứng dụng email của bạn, sau đó bấm gửi trong ứng dụng.</p>
+      <div class="form-row">
+        <label>
+          Họ và tên
+          <input type="text" name="from_name" autocomplete="name" required maxlength="80" placeholder="Nguyễn Văn A">
+        </label>
+        <label>
+          Email
+          <input type="email" name="from_email" autocomplete="email" required maxlength="120" placeholder="name@company.com">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Công ty
+          <input type="text" name="company" autocomplete="organization" maxlength="100" placeholder="Tên công ty">
+        </label>
+        <label>
+          Loại cơ hội
+          <select name="opportunity">
+            <option value="">Chưa xác định</option>
+            <option>Thử việc / Intern</option>
+            <option>Full-time</option>
+            <option>Contract / Freelance</option>
+            <option>Project consulting</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Nội dung
+        <textarea name="message" required maxlength="500" rows="6" placeholder="Mô tả nhu cầu hoặc cơ hội..."></textarea>
+        <span class="char-count"><b id="char-count">0</b>/500</span>
+      </label>
+      <button class="btn primary submit-btn" type="submit" aria-describedby="contact-form-help">Soạn email</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
