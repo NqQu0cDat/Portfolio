@@ -1,31 +1,42 @@
 # Portfolio Nguyễn Quốc Đạt
 
-Portfolio cá nhân giới thiệu kinh nghiệm và dự án của Nguyễn Quốc Đạt trong phân tích dữ liệu, phân tích nghiệp vụ và vận hành dữ liệu. Trang minh họa cách mình dùng SQL và Python để phân tích dữ liệu vận hành, xây dựng dashboard và chuyển nhu cầu nghiệp vụ thành yêu cầu cho đội phát triển.
+Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, phân tích nghiệp vụ và vận hành dữ liệu. Mình dùng SQL và Python để phân tích dữ liệu vận hành, xây dựng dashboard và chuyển nhu cầu nghiệp vụ thành yêu cầu cho đội phát triển.
 
-## Nội dung
+[Xem CV (PDF)](%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf) · [LinkedIn](https://www.linkedin.com/in/nqdat-da/)
 
-- Hồ sơ, kỹ năng, kinh nghiệm làm việc và CV tải xuống.
-- Các dự án về phân tích chiến dịch marketing, dự báo doanh thu, thanh toán điện tử, chất lượng dữ liệu và báo cáo nghiệp vụ. Có thể lọc dự án theo nhóm.
-- Dashboard tổng quan với biểu đồ mốc thời gian theo năm. Các KPI mẫu được ghi nhãn “Số liệu minh họa”.
-- Biểu mẫu liên hệ mở bản nháp trong ứng dụng email của người xem.
+## Dự án
 
-Website sử dụng HTML, CSS và JavaScript thuần. Bản dựng đã có sẵn trong repo và chạy trên máy chủ tĩnh mà không cần cài gói phụ thuộc.
+| Dự án | Nội dung |
+| --- | --- |
+| Marketing Campaign Analysis & Revenue Prediction | Phân tích chiến dịch marketing và dự báo doanh thu bằng Random Forest. |
+| Payment & E-invoice Requirements | Phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán trong tình huống SePay. |
+| Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và dashboard mốc thời gian theo năm. |
+| Auto Data Pipeline | Kiểm tra chất lượng và làm sạch dữ liệu từ CSV, Excel hoặc JSON, so sánh dữ liệu trước và sau, rồi xuất dữ liệu sạch hoặc báo cáo HTML. |
+| Customer Request Mobile Flow | Đề xuất luồng tiếp nhận và theo dõi yêu cầu khách hàng trên thiết bị di động. |
+| Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
-## Chạy trên máy local
+Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ. Các KPI mẫu trên dashboard có nhãn **Số liệu minh họa**.
 
-Với Python 3, chạy lệnh sau từ thư mục gốc và mở [trang portfolio local](http://127.0.0.1:5501/).
+## Chạy trên máy cá nhân
+
+Website dùng HTML, CSS và JavaScript thuần. Kho mã nguồn có sẵn bản dựng `index.html`, nên chỉ cần Python 3 để phục vụ trang trên máy cá nhân.
 
 ```sh
+git clone https://github.com/NqQu0cDat/Portfolio.git
+cd Portfolio
 python3 -m http.server 5501 --bind 127.0.0.1
 ```
 
-## Cấu trúc và cập nhật nội dung
+Mở [portfolio trên máy cá nhân](http://127.0.0.1:5501/). Nếu đã tải kho mã nguồn, chạy lệnh Python từ thư mục gốc của dự án.
 
-- `index.template.html` chứa khung trang và siêu dữ liệu SEO. `sections/` chứa nội dung từng phần, gồm dự án và các mốc trong dashboard.
-- `css/` chứa giao diện và bố cục responsive. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
-- `assets/` chứa tài nguyên của trang. `index.html` là bản dựng từ template và các phần nội dung.
+## Cập nhật nội dung
 
-Sửa nội dung ở template hoặc `sections/`, rồi dùng Node.js để dựng lại trang. Commit `index.html` cùng thay đổi nguồn. Giữ phần đánh giá ở dạng nháp cho đến khi có trích dẫn được phép công khai.
+- `index.template.html` chứa khung trang, điều hướng và siêu dữ liệu SEO.
+- `sections/` chứa nội dung từng phần của trang. Sửa `05-dashboard.html` để cập nhật các mốc thời gian và `06-projects.html` để sửa danh sách dự án.
+- `css/` chứa định kiểu và bố cục. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
+- `assets/` chứa tài nguyên của trang. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
+
+Sau khi sửa template hoặc một phần nội dung, dùng Node.js để dựng lại trang, kiểm tra bản dựng và kiểm tra cú pháp JavaScript.
 
 ```sh
 node scripts/build-index.js
@@ -33,7 +44,7 @@ node scripts/build-index.js --check
 node --check script.js
 ```
 
-PDF CV được đưa vào repo để nút tải hoạt động. Bản trích xuất CV, môi trường ảo, cấu hình editor cá nhân và tệp `.env*` được giữ trên máy local.
+Commit `index.html` cùng các tệp nguồn đã sửa. Giữ `sections/07-testimonials.html` ở dạng bản nháp cho đến khi có trích dẫn được phép công khai. Xem thêm [hướng dẫn đóng góp](AGENTS.md).
 
 ## Quy trình chia nhánh
 
