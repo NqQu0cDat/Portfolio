@@ -6,6 +6,7 @@ const indexPath = join(root, 'index.html');
 const sectionFiles = [
   '01-profile.html',
   '02-about.html',
+  '02-tech-marquee.html',
   '03-experience.html',
   '04-skills.html',
   '05-dashboard.html',

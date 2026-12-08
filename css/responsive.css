@@ -27,7 +27,7 @@
   .hero-visual { min-height: 23rem; }
   .terminal-card { inset: 1rem 0 2.5rem; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .portrait-card { max-width: 28rem; }
+  .portrait-card { width: min(100%, 12rem); justify-self: center; }
   .skill-grid, .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -61,6 +61,9 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-loader { display: none; }
+  .tech-marquee.is-animated .marquee-track { display: block; width: auto; }
+  .tech-marquee.is-animated .marquee-group { flex-wrap: wrap; padding-inline-end: 0; white-space: normal; }
+  .tech-marquee.is-animated .marquee-group[aria-hidden="true"] { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .typing-cursor, .code-scan { visibility: hidden; }
   .btn:hover { transform: none; }

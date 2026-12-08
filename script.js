@@ -155,6 +155,18 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
+const techMarquee = document.querySelector('.tech-marquee');
+if (techMarquee) {
+  const track = techMarquee.querySelector('.marquee-track');
+  const group = track.firstElementChild;
+  for (let copy = 0; copy < 2; copy += 1) {
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    track.append(duplicate);
+  }
+  techMarquee.classList.add('is-animated');
+}
+
 const projectFilters = document.querySelector('.project-filters');
 const projectCards = [...document.querySelectorAll('.project-card[data-category]')];
 const projectStatus = document.getElementById('project-status');

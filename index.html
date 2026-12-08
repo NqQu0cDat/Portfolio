@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/components.css?v=project-links">
+<link rel="stylesheet" href="css/responsive.css?v=tech-loop">
 </head>
 <body>
   <div class="page-loader" id="page-loader" role="region" aria-label="Đang mở portfolio" hidden>
@@ -235,9 +235,8 @@
       </div>
       <div class="about-grid">
         <figure class="portrait-card">
-          <!-- PORTFOLIO_UPDATE: PORTRAIT. Thay div bên dưới bằng <img class="portrait-image" src="assets/portrait.webp" alt="Chân dung Nguyễn Quốc Đạt">. -->
-          <div class="portrait-placeholder" aria-hidden="true">
-            <span>NQD</span>
+          <div class="portrait-frame">
+            <img class="portrait-image" src="images/avatar.jpg" alt="Chân dung Nguyễn Quốc Đạt" width="400" height="360" loading="lazy" decoding="async">
           </div>
           <figcaption>
             <span>Nguyễn Quốc Đạt</span>
@@ -275,20 +274,26 @@
           </div>
         </div>
       </div>
-      <div class="tech-marquee" aria-label="Công nghệ và công cụ">
+    </section>
+
+    <!-- TECHNOLOGY STRIP -->
+    <section id="tech-stack" class="tech-marquee" aria-label="Công nghệ và công cụ">
+      <div class="marquee-viewport">
         <div class="marquee-track">
-          <span>Python</span>
-          <span>SQL</span>
-          <span>MySQL</span>
-          <span>Oracle</span>
-          <span>Power BI</span>
-          <span>Excel</span>
-          <span>Pandas</span>
-          <span>Scikit-learn</span>
-          <span>Figma</span>
-          <span>GitHub</span>
-          <span>VS Code</span>
-          <span>Streamlit</span>
+          <ul class="marquee-group" role="list">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>MySQL</li>
+            <li>Oracle</li>
+            <li>Power BI</li>
+            <li>Excel</li>
+            <li>Pandas</li>
+            <li>Scikit-learn</li>
+            <li>Figma</li>
+            <li>GitHub</li>
+            <li>VS Code</li>
+            <li>Streamlit</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -552,6 +557,7 @@
               <span>Scikit-learn</span>
               <span>Streamlit</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer" aria-label="Xem Marketing Campaign Analysis trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
 
@@ -594,19 +600,13 @@
               <span>UI</span>
               <span>Data</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/Portfolio" target="_blank" rel="noopener noreferrer" aria-label="Xem Personal Analytics Portfolio trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
 
         <article class="project-card" data-category="data">
-          <!-- PORTFOLIO_UPDATE: PROJECT_AUTO_DATA_PIPELINE. Thay nội dung .project-preview bằng <img src="assets/project-auto-data-pipeline.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-          <div class="project-preview blue" aria-hidden="true">
-            <div class="mock-bars">
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
+          <div class="project-preview blue">
+            <img src="images/auto-data-pipeline.png" alt="Minh họa quy trình tải dữ liệu, lọc lỗi và xuất bảng dữ liệu đã làm sạch" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
             <span class="project-kind">Dữ liệu · Dự án cá nhân</span>
@@ -618,6 +618,7 @@
               <span>Streamlit</span>
               <span>DuckDB</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/pipeline_data" target="_blank" rel="noopener noreferrer" aria-label="Xem Auto Data Pipeline trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
 
@@ -639,9 +640,8 @@
         </article>
 
         <article class="project-card" data-category="web">
-          <!-- PORTFOLIO_UPDATE: PROJECT_FUEL_INVOICE. Thay nội dung .project-preview bằng <img src="assets/project-fuel-invoice.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-          <div class="project-preview orange" aria-hidden="true">
-            <div class="mock-window"></div>
+          <div class="project-preview orange">
+            <img src="images/hoa-don-xang.png" alt="Minh họa quy trình gom hóa đơn xăng theo từng xe và xuất chứng từ cuối tháng" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
             <span class="project-kind">Web · Dự án cá nhân</span>
@@ -653,6 +653,7 @@
               <span>Supabase</span>
               <span>PWA</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/fuel-invoice-app" target="_blank" rel="noopener noreferrer" aria-label="Xem Hóa đơn xăng trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
       </div>
@@ -720,6 +721,6 @@
       <a href="#top">Về đầu trang</a>
     </div>
   </footer>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=tech-loop" defer></script>
 </body>
 </html>
