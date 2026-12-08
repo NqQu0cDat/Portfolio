@@ -50,7 +50,6 @@
 
 .page-loader-heading, .page-loader-icons, .page-loader-labels { justify-content: space-between; }
 .page-loader-heading, .page-loader-title { gap: 0.65rem; }
-.page-loader-title .brand-mark { flex: 0 0 auto; }
 .page-loader-title p { margin: 0; font-weight: 500; }
 .page-loader-percent { color: var(--accent2); font-variant-numeric: tabular-nums; }
 .page-loader-journey { display: grid; gap: 1rem; }
@@ -151,14 +150,11 @@
   white-space: nowrap;
 }
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   width: 2.15rem;
   height: 2.15rem;
-  border: 1px solid rgba(112, 225, 200, 0.32);
-  border-radius: 50%;
-  color: var(--accent2);
-  background: rgba(112, 225, 200, 0.07);
+  object-fit: contain;
 }
 .nav-links {
   display: flex;
