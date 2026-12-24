@@ -506,13 +506,10 @@ section {
 
 /* Dashboard */
 .dashboard-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
-.kpi-card { display: grid; align-content: start; gap: 0.25rem; }
+.kpi-card { display: grid; grid-column: 1 / -1; align-content: start; gap: 0.25rem; }
 .kpi-card strong { font: 700 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--disp); }
 .kpi-unit { color: var(--muted); font-size: 0.6em; text-decoration: none; }
-.kpi-card small, .kpi-change, .chart-head p { color: var(--muted); }
-.kpi-change { margin: 0; font-size: 0.85rem; }
-.kpi-up { color: #86ef93; font-weight: 700; }
-.kpi-down { color: #ff8080; font-weight: 700; }
+.chart-head p { color: var(--muted); }
 .chart-area { grid-column: 1 / -1; }
 .chart-head { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
 .chart-head h3, .chart-head p { margin: 0; }

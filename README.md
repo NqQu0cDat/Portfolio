@@ -15,7 +15,7 @@ Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, p
 | Customer Request Mobile Flow | Đề xuất luồng tiếp nhận và theo dõi yêu cầu khách hàng trên thiết bị di động. |
 | Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
-Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ. Các KPI mẫu trên dashboard có nhãn **Số liệu minh họa**.
+Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ.
 
 ## Chạy trên máy cá nhân
 
