@@ -1,0 +1,136 @@
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="section-index">04 / WORK</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All</button>
+      <button type="button" data-filter="web" aria-pressed="false" aria-controls="project-list">Web</button>
+      <button type="button" data-filter="data" aria-pressed="false" aria-controls="project-list">Data</button>
+      <button type="button" data-filter="business" aria-pressed="false" aria-controls="project-list">Business</button>
+      <button type="button" data-filter="mobile" aria-pressed="false" aria-controls="project-list">Mobile</button>
+    </div>
+  </div>
+  <p class="sr-only" id="project-status" role="status"></p>
+  <!-- PORTFOLIO_UPDATE: PROJECT CONTENT. Khi có tài liệu hoặc demo được phép chia sẻ, cập nhật mô tả, chỉ số và liên kết trong .project-body của card đó. -->
+  <div class="project-grid" id="project-list">
+    <article class="project-card" data-category="data">
+      <div class="project-preview">
+        <img src="../images/marketing-analysis.png" alt="Illustration of campaign analysis and revenue prediction charts" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Data · Personal project</span>
+        <h3>Marketing Campaign Analysis & Revenue Prediction</h3>
+        <p>Analysed 166,665 campaign records, standardised 156 channel values into 41 groups and predicted revenue with Random Forest. The R² and MAPE below are for the model that also uses data collected after launch.</p>
+        <div class="project-metrics">
+          <strong>R² 0.759</strong>
+          <strong>MAPE 35.55%</strong>
+        </div>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Scikit-learn</span>
+          <span>Streamlit</span>
+        </div>
+        <a class="btn project-repo" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer" aria-label="View Marketing Campaign Analysis on GitHub">View on GitHub</a>
+        <a class="btn project-repo" href="case-study-marketing.html">Read case study</a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="business">
+      <!-- PORTFOLIO_UPDATE: PROJECT_SEPAY. Thay nội dung .project-preview bằng <img src="assets/project-sepay.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview magenta" aria-hidden="true">
+        <div class="mock-window"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Business · Case scenario</span>
+        <h3>Payment & E-invoice Requirements</h3>
+        <p>A SePay scenario on requirements analysis for e-invoicing and payment reconciliation.</p>
+        <div class="project-metrics">
+          <strong>BRD</strong>
+          <strong>SRS</strong>
+        </div>
+        <div class="project-tags">
+          <span>Webhook</span>
+          <span>SQL</span>
+          <span>Wireframe</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="web">
+      <div class="project-preview lime">
+        <img src="../images/portfolio.png" alt="Cover image of the data analytics portfolio of Nguyễn Quốc Đạt" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Web · Portfolio</span>
+        <h3>Personal Analytics Portfolio</h3>
+        <p>A static portfolio with a responsive layout, project filters, and Vietnamese and English versions.</p>
+        <div class="project-metrics">
+          <strong>HTML</strong>
+          <strong>CSS</strong>
+        </div>
+        <div class="project-tags">
+          <span>JavaScript</span>
+          <span>UI</span>
+          <span>Data</span>
+        </div>
+        <a class="btn project-repo" href="https://github.com/NqQu0cDat/Portfolio" target="_blank" rel="noopener noreferrer" aria-label="View Personal Analytics Portfolio on GitHub">View on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="data">
+      <div class="project-preview blue">
+        <img src="../images/auto-data-pipeline.png" alt="Illustration of loading data, filtering errors and exporting a cleaned table" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Data · Personal project</span>
+        <h3>Auto Data Pipeline</h3>
+        <p>An app that imports CSV, Excel or JSON to check quality, clean data and compare before and after. Users can view charts, download the cleaned data or export an HTML report.</p>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Pandas</span>
+          <span>Streamlit</span>
+          <span>DuckDB</span>
+        </div>
+        <a class="btn project-repo" href="https://github.com/NqQu0cDat/pipeline_data" target="_blank" rel="noopener noreferrer" aria-label="View Auto Data Pipeline on GitHub">View on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="mobile">
+      <!-- PORTFOLIO_UPDATE: PROJECT_MOBILE_FLOW. Thay nội dung .project-preview bằng <img src="assets/project-mobile-flow.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
+      <div class="project-preview violet" aria-hidden="true">
+        <div class="mock-phone"></div>
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Mobile · Concept</span>
+        <h3>Customer Request Mobile Flow</h3>
+        <p>A proposed mobile flow for receiving and tracking customer requests.</p>
+        <div class="project-tags">
+          <span>Figma</span>
+          <span>UX</span>
+          <span>Flow</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="web">
+      <div class="project-preview orange">
+        <img src="../images/hoa-don-xang.png" alt="Illustration of grouping fuel invoices by vehicle and exporting month-end documents" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+      <div class="project-body">
+        <span class="project-kind">Web · Personal project</span>
+        <h3>Fuel Invoices</h3>
+        <p>An app that imports Petrolimex invoices from XML or manual entry, manages vehicles and summarises monthly fuel costs.</p>
+        <div class="project-tags">
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Supabase</span>
+          <span>PWA</span>
+        </div>
+        <a class="btn project-repo" href="https://github.com/NqQu0cDat/fuel-invoice-app" target="_blank" rel="noopener noreferrer" aria-label="View Fuel Invoices on GitHub">View on GitHub</a>
+      </div>
+    </article>
+  </div>
+</section>

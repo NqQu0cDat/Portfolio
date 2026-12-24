@@ -10,12 +10,12 @@ Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, p
 | --- | --- |
 | Marketing Campaign Analysis & Revenue Prediction | Phân tích chiến dịch marketing và dự báo doanh thu bằng Random Forest. |
 | Payment & E-invoice Requirements | Phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán trong tình huống SePay. |
-| Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và dashboard mốc thời gian theo năm. |
+| Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và bản song ngữ. |
 | Auto Data Pipeline | Kiểm tra chất lượng và làm sạch dữ liệu từ CSV, Excel hoặc JSON, so sánh dữ liệu trước và sau, rồi xuất dữ liệu sạch hoặc báo cáo HTML. |
 | Customer Request Mobile Flow | Đề xuất luồng tiếp nhận và theo dõi yêu cầu khách hàng trên thiết bị di động. |
 | Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
-Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ.
+Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV, mở bản nháp email từ biểu mẫu liên hệ, đổi sang tiếng Anh và đọc case study. `projects.json` công khai danh sách dự án để công cụ khác đọc.
 
 ## Chạy trên máy cá nhân
 
@@ -31,8 +31,8 @@ Mở [portfolio trên máy cá nhân](http://127.0.0.1:5501/). Nếu đã tải 
 
 ## Cập nhật nội dung
 
-- `index.template.html` chứa khung trang, điều hướng và siêu dữ liệu SEO.
-- `sections/` chứa nội dung từng phần của trang. Sửa `05-dashboard.html` để cập nhật các mốc thời gian và `06-projects.html` để sửa danh sách dự án.
+- `index.template.html` và `index.template.en.html` chứa khung trang, điều hướng và siêu dữ liệu SEO của bản tiếng Việt và tiếng Anh.
+- `sections/` chứa nội dung từng phần của trang. Bản tiếng Anh nằm trong `sections/en/`. Khi sửa dự án, cập nhật cả `06-projects.html` ở hai bản và `projects.json`.
 - `css/` chứa định kiểu và bố cục. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
 - `assets/` chứa tài nguyên của trang. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
 
@@ -44,7 +44,7 @@ node scripts/build-index.js --check
 node --check script.js
 ```
 
-Commit `index.html` cùng các tệp nguồn đã sửa. Giữ `sections/07-testimonials.html` ở dạng bản nháp cho đến khi có trích dẫn được phép công khai. Xem thêm [hướng dẫn đóng góp](AGENTS.md).
+Hai tệp `case-study-marketing.html` (gốc và `en/`) được sửa trực tiếp. Commit `index.html`, `en/index.html` cùng các tệp nguồn đã sửa. Giữ `sections/07-testimonials.html` ở dạng bản nháp cho đến khi có trích dẫn được phép công khai. Xem thêm [hướng dẫn đóng góp](AGENTS.md).
 
 ## Quy trình chia nhánh
 

@@ -1,7 +1,9 @@
+const english = document.documentElement.lang === 'en';
+const text = (vi, en) => (english ? en : vi);
 const navShell = document.querySelector('.nav-shell');
 const menuToggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.nav-links');
-const navLinks = [...menu.querySelectorAll('a')];
+const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
 const navSections = navLinks.map((link) => ({
   link,
   target: document.getElementById(link.hash.slice(1)),
@@ -12,7 +14,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function setMenu(open, restoreFocus = false) {
   menu.classList.toggle('open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+  menuToggle.setAttribute('aria-label', open ? text('Đóng menu', 'Close menu') : text('Mở menu', 'Open menu'));
   if (restoreFocus) menuToggle.focus();
 }
 
@@ -90,7 +92,6 @@ function queueScrollUpdate() {
 window.addEventListener('scroll', queueScrollUpdate, { passive: true });
 window.addEventListener('resize', queueScrollUpdate);
 window.addEventListener('pageshow', queueScrollUpdate);
-document.addEventListener('timelinechange', queueScrollUpdate);
 updateScrollUI();
 
 const typingElement = document.getElementById('typing-role');
@@ -145,7 +146,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.skill-card, .project-card, .chart-card, .kpi-card').forEach((card) => {
+  document.querySelectorAll('.skill-card, .project-card').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
       if (reducedMotion.matches) return;
       const rect = card.getBoundingClientRect();
@@ -188,7 +189,7 @@ projectFilters.addEventListener('click', (event) => {
     card.hidden = filter !== 'all' && card.dataset.category !== filter;
     if (!card.hidden) visibleCount += 1;
   }
-  projectStatus.textContent = `${button.textContent.trim()} · ${visibleCount} dự án.`;
+  projectStatus.textContent = `${button.textContent.trim()} · ${visibleCount} ${text('dự án', visibleCount === 1 ? 'project' : 'projects')}.`;
   queueScrollUpdate();
 });
 projectFilters.hidden = false;
@@ -208,16 +209,19 @@ contactForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(contactForm);
   const body = [
-    `Họ và tên: ${fields.get('from_name').trim()}`,
+    `${text('Họ và tên', 'Full name')}: ${fields.get('from_name').trim()}`,
     `Email: ${fields.get('from_email').trim()}`,
-    `Công ty: ${fields.get('company').trim() || '—'}`,
-    `Loại cơ hội: ${fields.get('opportunity') || 'Chưa xác định'}`,
+    `${text('Công ty', 'Company')}: ${fields.get('company').trim() || '—'}`,
+    `${text('Loại cơ hội', 'Opportunity type')}: ${fields.get('opportunity') || text('Chưa xác định', 'Not specified')}`,
     '',
     fields.get('message').trim().replace(/\r?\n/g, '\r\n'),
   ].join('\r\n');
 
-  const subject = encodeURIComponent('Liên hệ từ portfolio');
-  formStatus.textContent = 'Hãy kiểm tra bản nháp trong ứng dụng email và bấm gửi. Bạn cũng có thể dùng địa chỉ email bên cạnh.';
+  const subject = encodeURIComponent(text('Liên hệ từ portfolio', 'Contact from portfolio'));
+  formStatus.textContent = text(
+    'Hãy kiểm tra bản nháp trong ứng dụng email và bấm gửi. Bạn cũng có thể dùng địa chỉ email bên cạnh.',
+    'Check the draft in your email app and press send. You can also use the email address shown here.',
+  );
   window.location.href = `${emailBase}?subject=${subject}&body=${encodeURIComponent(body.toWellFormed ? body.toWellFormed() : body)}`;
 });
 

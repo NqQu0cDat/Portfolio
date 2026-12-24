@@ -1,0 +1,54 @@
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="section-index">05 / CONTACT</span>
+      <h2>Contact</h2>
+    </div>
+    <span class="section-kicker">NQQ1040 / 0934 074 125</span>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">Available for opportunities</span>
+      <h3>Looking for a Data Analyst or Business Analyst?</h3>
+      <p>Send me details of a project or opportunity. I will reply to the email you provide.</p>
+      <a class="mail-link" id="contact-email" href="mailto:nqqu0cdat204@gmail.com">nqqu0cdat204@gmail.com</a>
+    </div>
+    <form class="contact-form" id="contact-form" hidden>
+      <p id="contact-form-help">This drafts a message in your email app. Press send there.</p>
+      <div class="form-row">
+        <label>
+          Full name
+          <input type="text" name="from_name" autocomplete="name" required maxlength="80" placeholder="Alex Nguyen">
+        </label>
+        <label>
+          Email
+          <input type="email" name="from_email" autocomplete="email" required maxlength="120" placeholder="name@company.com">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Company
+          <input type="text" name="company" autocomplete="organization" maxlength="100" placeholder="Company name">
+        </label>
+        <label>
+          Opportunity type
+          <select name="opportunity">
+            <option value="">Not specified</option>
+            <option>Probation / Intern</option>
+            <option>Full-time</option>
+            <option>Contract / Freelance</option>
+            <option>Project consulting</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Message
+        <textarea name="message" required maxlength="500" rows="6" placeholder="Describe your need or opportunity..."></textarea>
+        <span class="char-count"><b id="char-count">0</b>/500</span>
+      </label>
+      <button class="btn primary submit-btn" type="submit" aria-describedby="contact-form-help">Draft email</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
