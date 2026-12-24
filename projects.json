@@ -1,0 +1,114 @@
+{
+  "owner": "Nguyễn Quốc Đạt",
+  "source": "https://nqd-da.vercel.app/",
+  "projects": [
+    {
+      "name": "Marketing Campaign Analysis & Revenue Prediction",
+      "category": "data",
+      "type": "personal",
+      "status": "completed",
+      "role": "Data Analyst",
+      "period": {
+        "start": "2026-05",
+        "end": "2026-08"
+      },
+      "description": "Analysis of 166,665 campaign records and revenue prediction with Random Forest.",
+      "technologies": [
+        "Python",
+        "Scikit-learn",
+        "Streamlit"
+      ],
+      "metrics": {
+        "after_funnel_r2": 0.759,
+        "after_funnel_mape_percent": 35.55,
+        "pre_campaign_r2": 0.474,
+        "pre_campaign_mape_percent": 54.15
+      },
+      "repository": "https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing"
+    },
+    {
+      "name": "Payment & E-invoice Requirements",
+      "category": "business",
+      "type": "case-study",
+      "status": "scenario",
+      "role": null,
+      "period": null,
+      "description": "SePay scenario on requirements analysis for e-invoicing and payment reconciliation.",
+      "technologies": [
+        "BRD",
+        "SRS",
+        "Webhook",
+        "SQL",
+        "Wireframe"
+      ],
+      "metrics": null,
+      "repository": null
+    },
+    {
+      "name": "Personal Analytics Portfolio",
+      "category": "web",
+      "type": "personal",
+      "status": "completed",
+      "role": null,
+      "period": null,
+      "description": "Static bilingual portfolio with a responsive layout and project filters.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "metrics": null,
+      "repository": "https://github.com/NqQu0cDat/Portfolio"
+    },
+    {
+      "name": "Auto Data Pipeline",
+      "category": "data",
+      "type": "personal",
+      "status": null,
+      "role": null,
+      "period": null,
+      "description": "Imports CSV, Excel or JSON, checks quality, cleans data and compares before and after.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Streamlit",
+        "DuckDB"
+      ],
+      "metrics": null,
+      "repository": "https://github.com/NqQu0cDat/pipeline_data"
+    },
+    {
+      "name": "Customer Request Mobile Flow",
+      "category": "mobile",
+      "type": "concept",
+      "status": "concept",
+      "role": null,
+      "period": null,
+      "description": "Proposed mobile flow for receiving and tracking customer requests.",
+      "technologies": [
+        "Figma",
+        "UX",
+        "Flow"
+      ],
+      "metrics": null,
+      "repository": null
+    },
+    {
+      "name": "Hóa đơn xăng",
+      "category": "web",
+      "type": "personal",
+      "status": null,
+      "role": null,
+      "period": null,
+      "description": "Imports Petrolimex invoices, manages vehicles and summarises monthly fuel costs.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PWA"
+      ],
+      "metrics": null,
+      "repository": "https://github.com/NqQu0cDat/fuel-invoice-app"
+    }
+  ]
+}

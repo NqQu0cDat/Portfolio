@@ -10,16 +10,16 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Nguyễn Quốc Đạt – Data Analyst">
 <meta property="og:description" content="Kinh nghiệm Business Analyst, kỹ năng phân tích dữ liệu và dự án dự báo doanh thu.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nguyễn Quốc Đạt – Data Analyst">
 <meta name="twitter:description" content="Portfolio phân tích dữ liệu và nghiệp vụ của Nguyễn Quốc Đạt.">
 <link rel="icon" href="images/logo-icon.png" type="image/png" sizes="512x512">
-<!-- PORTFOLIO_UPDATE: SEO. Điền URL tuyệt đối sau khi có tên miền và ảnh chia sẻ.
-<link rel="canonical" href="https://example.com/">
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/assets/social-preview.webp">
-<meta name="twitter:image" content="https://example.com/assets/social-preview.webp">
--->
+<link rel="canonical" href="https://nqd-da.vercel.app/">
+<link rel="alternate" hreflang="vi" href="https://nqd-da.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://nqd-da.vercel.app/en/">
+<meta property="og:url" content="https://nqd-da.vercel.app/">
+<meta property="og:image" content="https://nqd-da.vercel.app/images/social-preview.png">
+<meta name="twitter:image" content="https://nqd-da.vercel.app/images/social-preview.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,106 +37,6 @@
 <link rel="stylesheet" href="css/responsive.css?v=tech-loop">
 </head>
 <body>
-  <div class="page-loader" id="page-loader" role="region" aria-label="Đang mở portfolio" hidden>
-    <div class="page-loader-panel">
-      <div class="page-loader-heading">
-        <div class="page-loader-title">
-          <img class="brand-mark" src="images/logo-icon.png" alt="" width="34" height="34">
-          <p>Đang mở portfolio</p>
-        </div>
-        <span id="page-loader-percent" class="page-loader-percent" aria-hidden="true">0%</span>
-      </div>
-      <div class="page-loader-journey" aria-hidden="true">
-        <div class="page-loader-icons">
-          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
-            <path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14M6 8l3 1M6 12l3 1m6-4 3-1m-3 5 3-1"/>
-          </svg>
-          <svg class="page-loader-endpoint" width="24" height="24" viewBox="0 0 24 24">
-            <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
-            <path d="M12 16.5v4m-4 0h8m-8-8v-2m4 2V7m4 5.5V9"/>
-          </svg>
-        </div>
-        <div class="page-loader-track">
-          <div class="page-loader-fill"></div>
-          <div class="page-loader-computer">
-            <svg width="22" height="22" viewBox="0 0 24 24">
-              <rect x="5" y="4" width="14" height="11" rx="1.5"/>
-              <path d="M5 15l-2.5 4h19L19 15m-9 2h4"/>
-            </svg>
-          </div>
-        </div>
-        <div class="page-loader-labels"><span>Dataset</span><span>Dashboard</span></div>
-      </div>
-      <button class="page-loader-skip" id="page-loader-skip" type="button">Bỏ qua</button>
-    </div>
-  </div>
-  <script>
-    (() => {
-      const loader = document.getElementById('page-loader');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const navigation = performance.getEntriesByType('navigation')[0];
-      if (reducedMotion.matches || navigation?.type === 'back_forward') return;
-
-      const skip = document.getElementById('page-loader-skip');
-      const percent = document.getElementById('page-loader-percent');
-      const listeners = new AbortController();
-      const { signal } = listeners;
-      const approachDuration = 650;
-      const waitLimit = 1400;
-      const finishDuration = 220;
-      const fadeDuration = 160;
-      let frame;
-      let fadeTimer;
-      let finishingAt;
-
-      function dismiss() {
-        const restoreFocus = document.activeElement === skip;
-        loader.hidden = true;
-        cancelAnimationFrame(frame);
-        clearTimeout(fadeTimer);
-        clearTimeout(safetyTimer);
-        listeners.abort();
-        if (restoreFocus) document.getElementById('top')?.focus({ preventScroll: true });
-      }
-
-      function render(now) {
-        const elapsed = Math.max(0, now - startedAt);
-        if (finishingAt === undefined && elapsed >= approachDuration
-            && (document.readyState === 'complete' || elapsed >= waitLimit)) {
-          finishingAt = now;
-        }
-        const value = finishingAt === undefined
-          ? Math.min(85, Math.floor(elapsed / approachDuration * 85))
-          : Math.min(100, 85 + Math.floor((now - finishingAt) / finishDuration * 15));
-        const label = `${value}%`;
-        loader.style.setProperty('--load-progress', label);
-        percent.textContent = label;
-        if (value === 100) {
-          loader.classList.add('is-dismissing');
-          fadeTimer = window.setTimeout(dismiss, fadeDuration);
-          return;
-        }
-        frame = requestAnimationFrame(render);
-      }
-
-      skip.addEventListener('click', dismiss, { signal });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') dismiss();
-      }, { signal });
-      document.addEventListener('focusin', (event) => {
-        if (!loader.contains(event.target)) dismiss();
-      }, { signal });
-      reducedMotion.addEventListener('change', (event) => {
-        if (event.matches) dismiss();
-      }, { signal });
-      window.addEventListener('pagehide', dismiss, { signal });
-
-      const safetyTimer = window.setTimeout(dismiss, waitLimit + finishDuration + fadeDuration + 100);
-      const startedAt = performance.now();
-      loader.hidden = false;
-      frame = requestAnimationFrame(render);
-    })();
-  </script>
   <a class="skip-link" href="#top">Đến nội dung chính</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -157,9 +57,9 @@
         <a href="#about">Về tôi</a>
         <a href="#experience">Hành trình</a>
         <a href="#skills">Kỹ năng</a>
-        <a href="#dashboard">Dashboard</a>
         <a href="#projects">Dự án</a>
         <a class="nav-contact" href="#contact">Liên hệ</a>
+        <a class="nav-lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       </div>
     </nav>
   </div>
@@ -389,116 +289,11 @@
       </div>
     </section>
 
-    <!-- DASHBOARD -->
-    <section id="dashboard" class="reveal">
-      <div class="section-head">
-        <div>
-          <span class="section-index">04 / DATA VIEW</span>
-          <h2>Tổng quan</h2>
-        </div>
-      </div>
-      <div class="dashboard-grid">
-        <!-- PORTFOLIO_UPDATE: DASHBOARD KPIS. -->
-        <article class="kpi-card">
-          <span>Điểm trung bình tại HUFLIT</span>
-          <strong>3,2<span class="kpi-unit">/4,0</span></strong>
-        </article>
-
-        <article class="chart-card chart-area">
-          <div class="chart-head">
-            <div>
-              <h3>Dòng thời gian</h3>
-              <p id="timeline-summary" role="status"></p>
-            </div>
-            <label class="year-filter" for="timeline-year" hidden>
-              <span>Năm</span>
-              <select id="timeline-year" aria-controls="cv-chart cv-milestones">
-                <option value="2026">2026</option>
-                <option value="2025">2025</option>
-              </select>
-            </label>
-          </div>
-          <div id="cv-chart" class="cv-chart" aria-hidden="true" hidden></div>
-          <details class="milestone-details">
-            <summary>Xem danh sách mốc</summary>
-            <!-- PORTFOLIO_UPDATE: DASHBOARD DATES. Thêm mỗi mốc bằng time datetime="YYYY-MM". Biểu đồ đếm mốc theo tháng của năm đang chọn. -->
-            <ul id="cv-milestones">
-              <li><time datetime="2022-08">08/2022</time> · Bắt đầu chương trình tại HUFLIT</li>
-              <li><time datetime="2025-01">01/2025</time> · Bắt đầu làm việc tại Nasani</li>
-              <li><time datetime="2025-08">08/2025</time> · Kết thúc công việc tại Nasani</li>
-              <li><time datetime="2025-08">08/2025</time> · Bắt đầu thực tập tại SePay</li>
-              <li><time datetime="2026-01">01/2026</time> · Kết thúc thực tập tại SePay</li>
-              <li><time datetime="2026-01">01/2026</time> · Bắt đầu làm việc tại Quick VN</li>
-              <li><time datetime="2026-03">03/2026</time> · Kết thúc công việc tại Quick VN</li>
-              <li><time datetime="2026-03">03/2026</time> · Top 15 tại LotusHacks</li>
-              <li><time datetime="2026-05">05/2026</time> · Bắt đầu dự án phân tích chiến dịch marketing</li>
-              <li><time datetime="2026-08">08/2026</time> · Kết thúc dự án phân tích chiến dịch marketing</li>
-              <li><time datetime="2026-09">09/2026</time> · Tốt nghiệp HUFLIT</li>
-            </ul>
-          </details>
-          <script>
-            (() => {
-              const timeline = document.currentScript.closest('.chart-area');
-              const yearFilter = timeline.querySelector('.year-filter');
-              const yearSelect = timeline.querySelector('#timeline-year');
-              const cvChart = timeline.querySelector('#cv-chart');
-              const timelineSummary = timeline.querySelector('#timeline-summary');
-
-              const milestones = [...timeline.querySelectorAll('#cv-milestones li')].map((item) => {
-                const [year, month] = item.querySelector('time').dateTime.split('-').map(Number);
-                return { item, year, month };
-              });
-
-              function renderTimeline() {
-                const year = Number(yearSelect.value);
-                const counts = Array(12).fill(0);
-
-                for (const milestone of milestones) {
-                  const isSelectedYear = milestone.year === year;
-                  milestone.item.hidden = !isSelectedYear;
-                  if (isSelectedYear) counts[milestone.month - 1] += 1;
-                }
-
-                const total = counts.reduce((sum, count) => sum + count, 0);
-                const tallest = Math.max(1, ...counts);
-                const columns = counts.map((count, index) => {
-                  const month = String(index + 1).padStart(2, '0');
-                  const column = document.createElement('div');
-                  column.className = 'cv-chart-column';
-                  column.title = `${month}/${year} · ${count} mốc`;
-                  const bar = document.createElement('span');
-                  bar.className = 'cv-chart-bar';
-                  bar.style.setProperty('--height', `${count / tallest * 100}%`);
-                  const monthLabel = document.createElement('span');
-                  monthLabel.className = 'cv-chart-month';
-                  monthLabel.textContent = month;
-                  column.append(bar, monthLabel);
-                  return column;
-                });
-
-                cvChart.replaceChildren(...columns);
-                timelineSummary.textContent = `Năm ${year} · ${total} mốc`;
-                timeline.dispatchEvent(new Event('timelinechange', { bubbles: true }));
-              }
-
-              const currentYear = String(new Date().getFullYear());
-              const hasCurrentYear = [...yearSelect.options].some((option) => option.value === currentYear);
-              yearSelect.value = hasCurrentYear ? currentYear : yearSelect.options[0].value;
-              yearSelect.addEventListener('change', renderTimeline);
-              renderTimeline();
-              yearFilter.hidden = false;
-              cvChart.hidden = false;
-            })();
-          </script>
-        </article>
-      </div>
-    </section>
-
     <!-- PROJECTS -->
     <section id="projects" class="reveal">
       <div class="section-head">
         <div>
-          <span class="section-index">05 / WORK</span>
+          <span class="section-index">04 / WORK</span>
           <h2>Dự án</h2>
         </div>
         <div class="project-filters" role="group" aria-label="Lọc dự án" hidden>
@@ -530,6 +325,7 @@
               <span>Streamlit</span>
             </div>
             <a class="btn project-repo" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer" aria-label="Xem Marketing Campaign Analysis trên GitHub">Xem trên GitHub</a>
+            <a class="btn project-repo" href="case-study-marketing.html">Đọc case study</a>
           </div>
         </article>
 
@@ -561,7 +357,7 @@
           <div class="project-body">
             <span class="project-kind">Web · Portfolio</span>
             <h3>Personal Analytics Portfolio</h3>
-            <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và dashboard tương tác.</p>
+            <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và bản tiếng Việt, tiếng Anh.</p>
             <div class="project-metrics">
               <strong>HTML</strong>
               <strong>CSS</strong>
@@ -634,7 +430,7 @@
     <section id="contact" class="reveal">
       <div class="section-head">
         <div>
-          <span class="section-index">07 / CONTACT</span>
+          <span class="section-index">05 / CONTACT</span>
           <h2>Kết nối</h2>
         </div>
         <span class="section-kicker">NQQ1040 / 0934 074 125</span>
