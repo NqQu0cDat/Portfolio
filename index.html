@@ -300,8 +300,11 @@
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">Tất cả</button>
           <button type="button" data-filter="web" aria-pressed="false" aria-controls="project-list">Web</button>
           <button type="button" data-filter="data" aria-pressed="false" aria-controls="project-list">Dữ liệu</button>
+          <button type="button" data-filter="ai" aria-pressed="false" aria-controls="project-list">AI</button>
+          <!-- Hidden until a project exists in these categories:
           <button type="button" data-filter="business" aria-pressed="false" aria-controls="project-list">Business</button>
           <button type="button" data-filter="mobile" aria-pressed="false" aria-controls="project-list">Mobile</button>
+          -->
         </div>
       </div>
       <p class="sr-only" id="project-status" role="status"></p>
@@ -329,24 +332,25 @@
           </div>
         </article>
 
-        <article class="project-card" data-category="business">
-          <!-- PORTFOLIO_UPDATE: PROJECT_SEPAY. Thay nội dung .project-preview bằng <img src="assets/project-sepay.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-          <div class="project-preview magenta" aria-hidden="true">
-            <div class="mock-window"></div>
+        <article class="project-card" data-category="data">
+          <div class="project-preview lime">
+            <img src="images/retention-revenue-analysis.png" alt="Minh họa cohort khách quay lại mua và tỷ trọng doanh thu theo nhóm RFM" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <span class="project-kind">Nghiệp vụ · Tình huống</span>
-            <h3>Payment & E-invoice Requirements</h3>
-            <p>Tình huống SePay tập trung vào phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán.</p>
+            <span class="project-kind">Dữ liệu · Dự án cá nhân</span>
+            <h3>Retention & Revenue Analysis</h3>
+            <p>Phân tích giữ chân khách hàng, phân khúc RFM và tác động của giao hàng trên khoảng 99 nghìn đơn Olist, kèm đề xuất tăng doanh thu.</p>
             <div class="project-metrics">
-              <strong>BRD</strong>
-              <strong>SRS</strong>
+              <strong>2,1% quay lại</strong>
+              <strong>66% doanh thu</strong>
             </div>
             <div class="project-tags">
-              <span>Webhook</span>
+              <span>Python</span>
               <span>SQL</span>
-              <span>Wireframe</span>
+              <span>Power BI</span>
+              <span>RFM</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/retention-revenue-analysis" target="_blank" rel="noopener noreferrer" aria-label="Xem Retention & Revenue Analysis trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
 
@@ -389,20 +393,21 @@
           </div>
         </article>
 
-        <article class="project-card" data-category="mobile">
-          <!-- PORTFOLIO_UPDATE: PROJECT_MOBILE_FLOW. Thay nội dung .project-preview bằng <img src="assets/project-mobile-flow.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-          <div class="project-preview violet" aria-hidden="true">
-            <div class="mock-phone"></div>
+        <article class="project-card" data-category="ai">
+          <div class="project-preview violet">
+            <img src="images/ai-agent-aura.png" alt="Minh họa app trò chuyện trên Mac, bot Telegram và danh sách tác vụ chạy nền theo lịch" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <span class="project-kind">Mobile · Ý tưởng</span>
-            <h3>Customer Request Mobile Flow</h3>
-            <p>Đề xuất luồng trên điện thoại để tiếp nhận và theo dõi yêu cầu khách hàng.</p>
+            <span class="project-kind">AI · Dự án cá nhân</span>
+            <h3>AI Agent Aura</h3>
+            <p>Trợ lý cá nhân chạy nền trên máy Mac, gọi Claude Code để chạy tác vụ theo lịch. Trò chuyện qua bot Telegram hoặc app web dùng chung một hội thoại, lịch sử lưu cục bộ.</p>
             <div class="project-tags">
-              <span>Figma</span>
-              <span>UX</span>
-              <span>Flow</span>
+              <span>Python</span>
+              <span>Claude Code</span>
+              <span>Telegram</span>
+              <span>SQLite</span>
             </div>
+            <a class="btn project-repo" href="https://github.com/NqQu0cDat/ai_agent_aura" target="_blank" rel="noopener noreferrer" aria-label="Xem AI Agent Aura trên GitHub">Xem trên GitHub</a>
           </div>
         </article>
 

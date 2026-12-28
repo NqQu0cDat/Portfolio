@@ -27,22 +27,21 @@
       "repository": "https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing"
     },
     {
-      "name": "Payment & E-invoice Requirements",
-      "category": "business",
-      "type": "case-study",
-      "status": "scenario",
+      "name": "Retention & Revenue Analysis",
+      "category": "data",
+      "type": "personal",
+      "status": null,
       "role": null,
       "period": null,
-      "description": "SePay scenario on requirements analysis for e-invoicing and payment reconciliation.",
+      "description": "Customer retention, RFM segmentation and delivery impact analysis on Olist e-commerce data, with revenue recommendations.",
       "technologies": [
-        "BRD",
-        "SRS",
-        "Webhook",
+        "Python",
         "SQL",
-        "Wireframe"
+        "Power BI",
+        "RFM"
       ],
       "metrics": null,
-      "repository": null
+      "repository": "https://github.com/NqQu0cDat/retention-revenue-analysis"
     },
     {
       "name": "Personal Analytics Portfolio",
@@ -78,20 +77,21 @@
       "repository": "https://github.com/NqQu0cDat/pipeline_data"
     },
     {
-      "name": "Customer Request Mobile Flow",
-      "category": "mobile",
-      "type": "concept",
-      "status": "concept",
+      "name": "AI Agent Aura",
+      "category": "ai",
+      "type": "personal",
+      "status": null,
       "role": null,
       "period": null,
-      "description": "Proposed mobile flow for receiving and tracking customer requests.",
+      "description": "Background personal assistant for Mac that runs scheduled tasks through Claude Code and chats via Telegram and a web app.",
       "technologies": [
-        "Figma",
-        "UX",
-        "Flow"
+        "Python",
+        "Claude Code",
+        "Telegram",
+        "SQLite"
       ],
       "metrics": null,
-      "repository": null
+      "repository": "https://github.com/NqQu0cDat/ai_agent_aura"
     },
     {
       "name": "Hóa đơn xăng",

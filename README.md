@@ -2,17 +2,19 @@
 
 Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, phân tích nghiệp vụ và vận hành dữ liệu. Mình dùng SQL và Python để phân tích dữ liệu vận hành, xây dựng dashboard và chuyển nhu cầu nghiệp vụ thành yêu cầu cho đội phát triển.
 
-[Xem CV (PDF)](%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf) · [LinkedIn](https://www.linkedin.com/in/nqdat-da/)
+[Xem portfolio trên Vercel](https://portfolio-nq-qu0c-dat.vercel.app/) · [Xem CV (PDF)](%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf) · [LinkedIn](https://www.linkedin.com/in/nqdat-da/)
+
+Hiện Vercel yêu cầu đăng nhập để mở bản triển khai.
 
 ## Dự án
 
 | Dự án | Nội dung |
 | --- | --- |
 | Marketing Campaign Analysis & Revenue Prediction | Phân tích chiến dịch marketing và dự báo doanh thu bằng Random Forest. |
-| Payment & E-invoice Requirements | Phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán trong tình huống SePay. |
+| Retention & Revenue Analysis | Phân tích giữ chân khách hàng, phân khúc RFM và tác động của giao hàng trên dữ liệu Olist, kèm đề xuất tăng doanh thu. |
 | Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và bản song ngữ. |
 | Auto Data Pipeline | Kiểm tra chất lượng và làm sạch dữ liệu từ CSV, Excel hoặc JSON, so sánh dữ liệu trước và sau, rồi xuất dữ liệu sạch hoặc báo cáo HTML. |
-| Customer Request Mobile Flow | Đề xuất luồng tiếp nhận và theo dõi yêu cầu khách hàng trên thiết bị di động. |
+| AI Agent Aura | Trợ lý cá nhân chạy nền trên máy Mac, chạy tác vụ theo lịch và trò chuyện qua bot Telegram hoặc app web. |
 | Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
 Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV, mở bản nháp email từ biểu mẫu liên hệ, đổi sang tiếng Anh và đọc case study. `projects.json` công khai danh sách dự án để công cụ khác đọc.
@@ -29,12 +31,16 @@ python3 -m http.server 5501 --bind 127.0.0.1
 
 Mở [portfolio trên máy cá nhân](http://127.0.0.1:5501/). Nếu đã tải kho mã nguồn, chạy lệnh Python từ thư mục gốc của dự án.
 
+## Triển khai trên Vercel
+
+Cấu hình trong [`vercel.json`](vercel.json) chạy `node scripts/build-vercel.js`. Script kiểm tra `index.html` đã đồng bộ với mã nguồn, rồi đóng gói HTML, CSS, JavaScript, hình ảnh và CV vào `dist/`. Có thể chạy cùng lệnh từ thư mục gốc để kiểm tra bản đóng gói trước khi triển khai.
+
 ## Cập nhật nội dung
 
 - `index.template.html` và `index.template.en.html` chứa khung trang, điều hướng và siêu dữ liệu SEO của bản tiếng Việt và tiếng Anh.
 - `sections/` chứa nội dung từng phần của trang. Bản tiếng Anh nằm trong `sections/en/`. Khi sửa dự án, cập nhật cả `06-projects.html` ở hai bản và `projects.json`.
 - `css/` chứa định kiểu và bố cục. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
-- `assets/` chứa tài nguyên của trang. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
+- `images/` chứa ảnh đại diện, logo và ảnh dự án. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
 
 Sau khi sửa template hoặc một phần nội dung, dùng Node.js để dựng lại trang, kiểm tra bản dựng và kiểm tra cú pháp JavaScript.
 
