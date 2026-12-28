@@ -20,6 +20,8 @@ const publicFiles = [
   'images/portfolio.png',
   'images/auto-data-pipeline.png',
   'images/hoa-don-xang.png',
+  'images/retention-revenue-analysis.png',
+  'images/ai-agent-aura.png',
   'images/social-preview.png',
   '[CV_NguyenQuocDat]-DataAnalyst.pdf',
 ];
