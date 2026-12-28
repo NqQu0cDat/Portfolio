@@ -2,7 +2,9 @@
 
 Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, phân tích nghiệp vụ và vận hành dữ liệu. Mình dùng SQL và Python để phân tích dữ liệu vận hành, xây dựng dashboard và chuyển nhu cầu nghiệp vụ thành yêu cầu cho đội phát triển.
 
-[Xem CV (PDF)](%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf) · [LinkedIn](https://www.linkedin.com/in/nqdat-da/)
+[Xem portfolio trên Vercel](https://portfolio-nq-qu0c-dat.vercel.app/) · [Xem CV (PDF)](%5BCV_NguyenQuocDat%5D-DataAnalyst.pdf) · [LinkedIn](https://www.linkedin.com/in/nqdat-da/)
+
+Hiện Vercel yêu cầu đăng nhập để mở bản triển khai.
 
 ## Dự án
 
@@ -29,12 +31,16 @@ python3 -m http.server 5501 --bind 127.0.0.1
 
 Mở [portfolio trên máy cá nhân](http://127.0.0.1:5501/). Nếu đã tải kho mã nguồn, chạy lệnh Python từ thư mục gốc của dự án.
 
+## Triển khai trên Vercel
+
+Cấu hình trong [`vercel.json`](vercel.json) chạy `node scripts/build-vercel.js`. Script kiểm tra `index.html` đã đồng bộ với mã nguồn, rồi đóng gói HTML, CSS, JavaScript, hình ảnh và CV vào `dist/`. Có thể chạy cùng lệnh từ thư mục gốc để kiểm tra bản đóng gói trước khi triển khai.
+
 ## Cập nhật nội dung
 
 - `index.template.html` chứa khung trang, điều hướng và siêu dữ liệu SEO.
 - `sections/` chứa nội dung từng phần của trang. Sửa `05-dashboard.html` để cập nhật các mốc thời gian và `06-projects.html` để sửa danh sách dự án.
 - `css/` chứa định kiểu và bố cục. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
-- `assets/` chứa tài nguyên của trang. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
+- `images/` chứa ảnh đại diện, logo và ảnh dự án. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
 
 Sau khi sửa template hoặc một phần nội dung, dùng Node.js để dựng lại trang, kiểm tra bản dựng và kiểm tra cú pháp JavaScript.
 
