@@ -28,7 +28,7 @@
   .terminal-card { inset: 1rem 0 2.5rem; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .portrait-card { width: min(100%, 12rem); justify-self: center; }
-  .skill-grid, .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -48,9 +48,9 @@
   .commit-chart { height: auto; }
   .metric-live { right: -0.2rem; }
   section { padding: 4rem 0; }
-  .section-head, .chart-head { align-items: start; flex-direction: column; gap: 0.75rem; }
+  .section-head { align-items: start; flex-direction: column; gap: 0.75rem; }
   .about-grid, .contact-grid { gap: 1rem; }
-  .strength-grid, .skill-grid, .dashboard-grid, .project-grid, .testimonial-grid, .form-row {
+  .strength-grid, .skill-grid, .project-grid, .testimonial-grid, .form-row {
     grid-template-columns: minmax(0, 1fr);
   }
   .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
@@ -60,12 +60,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .page-loader { display: none; }
+
   .tech-marquee.is-animated .marquee-track { display: block; width: auto; }
   .tech-marquee.is-animated .marquee-group { flex-wrap: wrap; padding-inline-end: 0; white-space: normal; }
   .tech-marquee.is-animated .marquee-group[aria-hidden="true"] { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .typing-cursor, .code-scan { visibility: hidden; }
   .btn:hover { transform: none; }
-  .skill-card::after, .project-card::after, .chart-card::after, .kpi-card::after { display: none; }
+  .skill-card::after, .project-card::after { display: none; }
 }

@@ -12,12 +12,12 @@ Hiện Vercel yêu cầu đăng nhập để mở bản triển khai.
 | --- | --- |
 | Marketing Campaign Analysis & Revenue Prediction | Phân tích chiến dịch marketing và dự báo doanh thu bằng Random Forest. |
 | Retention & Revenue Analysis | Phân tích giữ chân khách hàng, phân khúc RFM và tác động của giao hàng trên dữ liệu Olist, kèm đề xuất tăng doanh thu. |
-| Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và dashboard mốc thời gian theo năm. |
+| Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và bản song ngữ. |
 | Auto Data Pipeline | Kiểm tra chất lượng và làm sạch dữ liệu từ CSV, Excel hoặc JSON, so sánh dữ liệu trước và sau, rồi xuất dữ liệu sạch hoặc báo cáo HTML. |
 | AI Agent Aura | Trợ lý cá nhân chạy nền trên máy Mac, chạy tác vụ theo lịch và trò chuyện qua bot Telegram hoặc app web. |
 | Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
-Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ. Các KPI mẫu trên dashboard có nhãn **Số liệu minh họa**.
+Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV, mở bản nháp email từ biểu mẫu liên hệ, đổi sang tiếng Anh và đọc case study. `projects.json` công khai danh sách dự án để công cụ khác đọc.
 
 ## Chạy trên máy cá nhân
 
@@ -37,8 +37,8 @@ Cấu hình trong [`vercel.json`](vercel.json) chạy `node scripts/build-vercel
 
 ## Cập nhật nội dung
 
-- `index.template.html` chứa khung trang, điều hướng và siêu dữ liệu SEO.
-- `sections/` chứa nội dung từng phần của trang. Sửa `05-dashboard.html` để cập nhật các mốc thời gian và `06-projects.html` để sửa danh sách dự án.
+- `index.template.html` và `index.template.en.html` chứa khung trang, điều hướng và siêu dữ liệu SEO của bản tiếng Việt và tiếng Anh.
+- `sections/` chứa nội dung từng phần của trang. Bản tiếng Anh nằm trong `sections/en/`. Khi sửa dự án, cập nhật cả `06-projects.html` ở hai bản và `projects.json`.
 - `css/` chứa định kiểu và bố cục. `script.js` xử lý điều hướng, lọc dự án và biểu mẫu liên hệ.
 - `images/` chứa ảnh đại diện, logo và ảnh dự án. Tệp PDF của CV nằm ở thư mục gốc để nút tải CV hoạt động.
 
@@ -50,7 +50,7 @@ node scripts/build-index.js --check
 node --check script.js
 ```
 
-Commit `index.html` cùng các tệp nguồn đã sửa. Giữ `sections/07-testimonials.html` ở dạng bản nháp cho đến khi có trích dẫn được phép công khai. Xem thêm [hướng dẫn đóng góp](AGENTS.md).
+Hai tệp `case-study-marketing.html` (gốc và `en/`) được sửa trực tiếp. Commit `index.html`, `en/index.html` cùng các tệp nguồn đã sửa. Giữ `sections/07-testimonials.html` ở dạng bản nháp cho đến khi có trích dẫn được phép công khai. Xem thêm [hướng dẫn đóng góp](AGENTS.md).
 
 ## Quy trình chia nhánh
 

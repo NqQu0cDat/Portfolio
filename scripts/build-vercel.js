@@ -6,6 +6,10 @@ const root = join(__dirname, '..');
 const output = join(root, 'dist');
 const publicFiles = [
   'index.html',
+  'en/index.html',
+  'case-study-marketing.html',
+  'en/case-study-marketing.html',
+  'projects.json',
   'script.js',
   'css/base.css',
   'css/components.css',
@@ -16,6 +20,7 @@ const publicFiles = [
   'images/portfolio.png',
   'images/auto-data-pipeline.png',
   'images/hoa-don-xang.png',
+  'images/social-preview.png',
   '[CV_NguyenQuocDat]-DataAnalyst.pdf',
 ];
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Phân tích chiến dịch marketing – Nguyễn Quốc Đạt</title>
+<meta name="description" content="Phân tích 166.665 chiến dịch marketing và dự báo doanh thu.">
+<link rel="canonical" href="https://nqd-da.vercel.app/case-study-marketing.html">
+<link rel="alternate" hreflang="vi" href="https://nqd-da.vercel.app/case-study-marketing.html">
+<link rel="alternate" hreflang="en" href="https://nqd-da.vercel.app/en/case-study-marketing.html">
+<meta property="og:title" content="Case study: Marketing Campaign Analysis">
+<meta property="og:image" content="https://nqd-da.vercel.app/images/social-preview.png">
+<link rel="icon" href="images/logo-icon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="wrap case-study">
+    <p class="case-nav">
+      <a href="./#projects">← Về portfolio</a>
+      <a href="en/case-study-marketing.html" lang="en">English</a>
+    </p>
+    <span class="eyebrow">Case study · Dự án cá nhân · 05/2026 – 08/2026</span>
+    <h1>Marketing Campaign Analysis &amp; Revenue Prediction</h1>
+    <p>Vai trò: Data Analyst. Công cụ: Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Streamlit.</p>
+
+    <h2>Bài toán</h2>
+    <p>So sánh hiệu quả chiến dịch của Nykaa, Purplle và Tira theo thương hiệu, kênh, loại chiến dịch, nhóm khách hàng và thời gian, đồng thời dự báo doanh thu chiến dịch.</p>
+
+    <h2>Dữ liệu và xử lý</h2>
+    <ul>
+      <li>166.665 chiến dịch, từ 01/07/2024 đến 24/06/2025.</li>
+      <li>Chuẩn hóa 156 cách ghi tên kênh thành 41 nhóm, kiểm tra chất lượng dữ liệu.</li>
+      <li>Tạo 11 đặc trưng marketing và thời gian.</li>
+    </ul>
+
+    <h2>Phát hiện chính</h2>
+    <ul>
+      <li>Nykaa chiếm 33,46% doanh thu, nhưng chênh lệch giữa ba thương hiệu khá nhỏ.</li>
+      <li>Paid Ads đóng góp 20,13% doanh thu, có ROI trung bình cao nhất và CPA thấp nhất trong các loại chiến dịch.</li>
+      <li>Sinh viên tạo doanh thu cao nhất trong các nhóm khách hàng.</li>
+    </ul>
+    <img src="images/marketing-analysis.png" alt="Minh họa biểu đồ phân tích chiến dịch" width="1200" height="675">
+
+    <h2>Mô hình dự báo</h2>
+    <p>Hai mô hình Random Forest, chia tập huấn luyện và kiểm thử theo thời gian (mốc 04/04/2025).</p>
+    <div class="case-table"><table>
+      <thead><tr><th>Mô hình</th><th>R²</th><th>MAPE</th></tr></thead>
+      <tbody>
+        <tr><td>Trước chiến dịch (dùng để lập kế hoạch)</td><td>0,474</td><td>54,15%</td></tr>
+        <tr><td>Sau khi có dữ liệu phễu (dự báo muộn)</td><td>0,759</td><td>35,55%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Đề xuất</h2>
+    <ul>
+      <li>Thử tăng ngân sách Paid Ads theo từng đợt nhỏ và theo dõi ROI, CPA trước khi mở rộng.</li>
+      <li>Tối ưu theo ROI và CPA, không chỉ tăng chi phí.</li>
+    </ul>
+
+    <h2>Giới hạn</h2>
+    <ul>
+      <li>Phân tích mang tính mô tả, không chứng minh quan hệ nhân quả.</li>
+      <li>Mô hình dự báo muộn không dùng được để quyết định ngân sách trước chiến dịch.</li>
+    </ul>
+    <a class="btn primary" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer">Xem mã nguồn trên GitHub</a>
+  </main>
+</body>
+</html>

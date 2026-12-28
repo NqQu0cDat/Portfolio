@@ -2,7 +2,7 @@
 <section id="projects" class="reveal">
   <div class="section-head">
     <div>
-      <span class="section-index">05 / WORK</span>
+      <span class="section-index">04 / WORK</span>
       <h2>Dự án</h2>
     </div>
     <div class="project-filters" role="group" aria-label="Lọc dự án" hidden>
@@ -26,7 +26,7 @@
       <div class="project-body">
         <span class="project-kind">Dữ liệu · Dự án cá nhân</span>
         <h3>Marketing Campaign Analysis & Revenue Prediction</h3>
-        <p>Phân tích 166.665 bản ghi chiến dịch, chuẩn hóa 156 kênh thành 41 nhóm và dự báo doanh thu bằng Random Forest.</p>
+        <p>Phân tích 166.665 bản ghi chiến dịch, chuẩn hóa 156 kênh thành 41 nhóm và dự báo doanh thu bằng Random Forest. R² và MAPE bên dưới là của mô hình dùng cả dữ liệu phát sinh sau chiến dịch.</p>
         <div class="project-metrics">
           <strong>R² 0,759</strong>
           <strong>MAPE 35,55%</strong>
@@ -37,6 +37,7 @@
           <span>Streamlit</span>
         </div>
         <a class="btn project-repo" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer" aria-label="Xem Marketing Campaign Analysis trên GitHub">Xem trên GitHub</a>
+        <a class="btn project-repo" href="case-study-marketing.html">Đọc case study</a>
       </div>
     </article>
 
@@ -69,7 +70,7 @@
       <div class="project-body">
         <span class="project-kind">Web · Portfolio</span>
         <h3>Personal Analytics Portfolio</h3>
-        <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và dashboard tương tác.</p>
+        <p>Portfolio tĩnh với bố cục thích ứng, bộ lọc dự án và bản tiếng Việt, tiếng Anh.</p>
         <div class="project-metrics">
           <strong>HTML</strong>
           <strong>CSS</strong>
@@ -137,44 +138,4 @@
       </div>
     </article>
   </div>
-  <!-- Hidden projects: move a card back into #project-list (and restore its filter button) to show it again. -->
-  <template id="hidden-projects">
-    <article class="project-card" data-category="business">
-      <!-- PORTFOLIO_UPDATE: PROJECT_SEPAY. Thay nội dung .project-preview bằng <img src="assets/project-sepay.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-      <div class="project-preview magenta" aria-hidden="true">
-        <div class="mock-window"></div>
-      </div>
-      <div class="project-body">
-        <span class="project-kind">Nghiệp vụ · Tình huống</span>
-        <h3>Payment & E-invoice Requirements</h3>
-        <p>Tình huống SePay tập trung vào phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán.</p>
-        <div class="project-metrics">
-          <strong>BRD</strong>
-          <strong>SRS</strong>
-        </div>
-        <div class="project-tags">
-          <span>Webhook</span>
-          <span>SQL</span>
-          <span>Wireframe</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card" data-category="mobile">
-      <!-- PORTFOLIO_UPDATE: PROJECT_MOBILE_FLOW. Thay nội dung .project-preview bằng <img src="assets/project-mobile-flow.webp" alt="">. Nếu ảnh cần mô tả, điền alt và bỏ aria-hidden. -->
-      <div class="project-preview violet" aria-hidden="true">
-        <div class="mock-phone"></div>
-      </div>
-      <div class="project-body">
-        <span class="project-kind">Mobile · Ý tưởng</span>
-        <h3>Customer Request Mobile Flow</h3>
-        <p>Đề xuất luồng trên điện thoại để tiếp nhận và theo dõi yêu cầu khách hàng.</p>
-        <div class="project-tags">
-          <span>Figma</span>
-          <span>UX</span>
-          <span>Flow</span>
-        </div>
-      </div>
-    </article>
-  </template>
 </section>

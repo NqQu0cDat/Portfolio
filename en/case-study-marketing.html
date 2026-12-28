@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Marketing campaign analysis – Nguyễn Quốc Đạt</title>
+<meta name="description" content="Analysis of 166,665 marketing campaigns and revenue prediction.">
+<link rel="canonical" href="https://nqd-da.vercel.app/en/case-study-marketing.html">
+<link rel="alternate" hreflang="vi" href="https://nqd-da.vercel.app/case-study-marketing.html">
+<link rel="alternate" hreflang="en" href="https://nqd-da.vercel.app/en/case-study-marketing.html">
+<meta property="og:title" content="Case study: Marketing Campaign Analysis">
+<meta property="og:image" content="https://nqd-da.vercel.app/images/social-preview.png">
+<link rel="icon" href="../images/logo-icon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="wrap case-study">
+    <p class="case-nav">
+      <a href="./#projects">← Back to portfolio</a>
+      <a href="../case-study-marketing.html" lang="vi">Tiếng Việt</a>
+    </p>
+    <span class="eyebrow">Case study · Personal project · 05/2026 – 08/2026</span>
+    <h1>Marketing Campaign Analysis &amp; Revenue Prediction</h1>
+    <p>Role: Data Analyst. Tools: Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Streamlit.</p>
+
+    <h2>Problem</h2>
+    <p>Compare campaign performance for Nykaa, Purplle and Tira by brand, channel, campaign type, customer segment and time, and predict campaign revenue.</p>
+
+    <h2>Data and preparation</h2>
+    <ul>
+      <li>166,665 campaigns, 1 July 2024 to 24 June 2025.</li>
+      <li>Standardised 156 channel variations into 41 groups and validated data quality.</li>
+      <li>Engineered 11 marketing and time features.</li>
+    </ul>
+
+    <h2>Key findings</h2>
+    <ul>
+      <li>Nykaa holds 33.46% of revenue, though the gap between the three brands is small.</li>
+      <li>Paid Ads contributes 20.13% of revenue, with the highest average ROI and lowest CPA of all campaign types.</li>
+      <li>College students generate the most revenue of any customer segment.</li>
+    </ul>
+    <img src="../images/marketing-analysis.png" alt="Illustration of campaign analysis charts" width="1200" height="675">
+
+    <h2>Prediction models</h2>
+    <p>Two Random Forest models with a chronological train/test split (cut-off 4 April 2025).</p>
+    <div class="case-table"><table>
+      <thead><tr><th>Model</th><th>R²</th><th>MAPE</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-campaign (for planning)</td><td>0.474</td><td>54.15%</td></tr>
+        <tr><td>After funnel data (late-stage)</td><td>0.759</td><td>35.55%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Recommendations</h2>
+    <ul>
+      <li>Raise Paid Ads budget in small steps and watch ROI and CPA before scaling.</li>
+      <li>Optimise for ROI and CPA, not just higher spend.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The analysis is descriptive and does not show causation.</li>
+      <li>The late-stage model cannot guide budgets before a campaign.</li>
+    </ul>
+    <a class="btn primary" href="https://github.com/NqQu0cDat/ML_Multi_Brand_Marketing" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+  </main>
+</body>
+</html>
