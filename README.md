@@ -9,10 +9,10 @@ Portfolio cá nhân của Nguyễn Quốc Đạt về phân tích dữ liệu, p
 | Dự án | Nội dung |
 | --- | --- |
 | Marketing Campaign Analysis & Revenue Prediction | Phân tích chiến dịch marketing và dự báo doanh thu bằng Random Forest. |
-| Payment & E-invoice Requirements | Phân tích yêu cầu cho quy trình hóa đơn điện tử và đối soát thanh toán trong tình huống SePay. |
+| Retention & Revenue Analysis | Phân tích giữ chân khách hàng, phân khúc RFM và tác động của giao hàng trên dữ liệu Olist, kèm đề xuất tăng doanh thu. |
 | Personal Analytics Portfolio | Website tĩnh có giao diện thích ứng, bộ lọc dự án và dashboard mốc thời gian theo năm. |
 | Auto Data Pipeline | Kiểm tra chất lượng và làm sạch dữ liệu từ CSV, Excel hoặc JSON, so sánh dữ liệu trước và sau, rồi xuất dữ liệu sạch hoặc báo cáo HTML. |
-| Customer Request Mobile Flow | Đề xuất luồng tiếp nhận và theo dõi yêu cầu khách hàng trên thiết bị di động. |
+| AI Agent Aura | Trợ lý cá nhân chạy nền trên máy Mac, chạy tác vụ theo lịch và trò chuyện qua bot Telegram hoặc app web. |
 | Hóa đơn xăng | Nhập hóa đơn Petrolimex từ XML hoặc nhập thủ công, quản lý phương tiện và tổng hợp chi phí nhiên liệu theo tháng. |
 
 Trên portfolio, người xem có thể lọc dự án theo nhóm, xem kinh nghiệm và kỹ năng, tải CV và mở bản nháp email từ biểu mẫu liên hệ. Các KPI mẫu trên dashboard có nhãn **Số liệu minh họa**.
