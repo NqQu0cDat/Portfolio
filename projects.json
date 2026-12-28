@@ -70,6 +70,9 @@
       "technologies": [
         "Python",
         "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
         "Streamlit",
         "DuckDB"
       ],
